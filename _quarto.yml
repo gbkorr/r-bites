@@ -11,56 +11,11 @@ website:
   title: "<i class='bi bi-hexagon'></i>&nbsp;&nbsp;R Bites"
   navbar:
     left:
-      - text: "Articles"
+      - text: "R"
         menu:
-          - text: "AI Course Plan"
-            icon: mortarboard
-            href: syllabus/syllabus.qmd
-          - text: "Spiderweb Digitization"
-            icon: bug
-            href: spider/spider.qmd
-          - text: "Morse E-Reader *"
-            icon: journal-bookmark-fill
-            href: bespoke/bespoke.qmd
-          - text: "Bucket-Brigade Inference *"
-            icon: bucket
-            href: colony/colony.qmd
-          - text: "Web Shipbuilder *"
-            icon: airplane-fill
-            href: shipworks/shipworks.qmd
-          - text: "Improving Claude's Prose *"
-            icon: book
-            href: gardner/gardner.qmd
-          - text: "Web Accordion Interface *"
-            icon: ui-radios-grid
-            href: bayan/bayan.qmd
-          - text: "Delay-Based Data Protocol"
-            icon: broadcast
-            href: naive/naive.qmd
-          - text: "Tiny Wikipedia RAG"
-            icon: book
-            href: ratsearch/ratsearch.qmd
-          - text: "Terminal Cloud Renderer *"
-            icon: clouds-fill
-            href: clouds/clouds.qmd
-          - text: "Claude Apprentice *"
-            icon: asterisk
-            href: grr-claude/grr-claude.qmd
           - text: "LLM Inference in R"
             icon: stars
             href: ggufr/ggufr.qmd
-          - text: "4-Button Keyboard"
-            icon: keyboard
-            href: rollingwater/rollingwater.qmd
-          - text: "Morse Code Headless Linux"
-            icon: lightbulb-off
-            href: morstdio/morstdio.qmd
-          - text: "Linux Desktop on a Phone"
-            icon: android
-            href: linux-phone/linux-phone.qmd
-          - text: "Live Temperature from Satellites"
-            icon: globe-americas
-            href: temperature/temperature.qmd
           - text: "Video Conference inside R"
             icon: webcam
             href: conference/conference.qmd
@@ -73,6 +28,57 @@ website:
           - text: "R Game Engine"
             icon: controller
             href: https://gbkorr.github.io/rcade
+      - text: "Linux"
+        menu: 
+          - text: "Morse Code Headless Linux"
+            icon: lightbulb-off
+            href: morstdio/morstdio.qmd
+          - text: "Linux Desktop on a Phone"
+            icon: android
+            href: linux-phone/linux-phone.qmd
+      - text: "AI"
+        menu:
+          - text: "AI Course Plan"
+            icon: mortarboard
+            href: syllabus/syllabus.qmd
+          - text: "Bucket-Brigade Inference *"
+            icon: bucket-fill
+            href: colony/colony.qmd
+          - text: "Improving Claude's Prose *"
+            icon: book
+            href: gardner/gardner.qmd
+          - text: "Tiny Wikipedia RAG"
+            icon: wikipedia
+            href: ratsearch/ratsearch.qmd
+          - text: "Claude Apprentice *"
+            icon: asterisk
+            href: grr-claude/grr-claude.qmd
+      - text: "Misc"
+        menu:
+          - text: "Spiderweb Digitization"
+            icon: bug
+            href: spider/spider.qmd
+          - text: "Morse E-Reader *"
+            icon: journal-bookmark-fill
+            href: bespoke/bespoke.qmd
+          - text: "Web Shipbuilder *"
+            icon: airplane-fill
+            href: shipworks/shipworks.qmd
+          - text: "Web Accordion Interface *"
+            icon: ui-radios-grid
+            href: bayan/bayan.qmd
+          - text: "Delay-Based Data Protocol"
+            icon: broadcast
+            href: naive/naive.qmd
+          - text: "Terminal Cloud Renderer *"
+            icon: clouds-fill
+            href: clouds/clouds.qmd
+          - text: "4-Button Keyboard"
+            icon: keyboard
+            href: rollingwater/rollingwater.qmd
+          - text: "Live Temperature from Satellites"
+            icon: globe-americas
+            href: temperature/temperature.qmd
       
   page-footer:
     left:
