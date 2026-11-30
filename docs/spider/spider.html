@@ -231,16 +231,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
-  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
-  <li><a href="#digitization" id="toc-digitization" class="nav-link" data-scroll-target="#digitization">Digitization</a></li>
-  <li><a href="#drama-the-project-freezes." id="toc-drama-the-project-freezes." class="nav-link" data-scroll-target="#drama-the-project-freezes.">Drama! The project freezes.</a></li>
-  </ul>
-</nav>
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -270,91 +261,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>at [395]: The aerosolized water sticks quite well to different webs, covering areas almost entirely when aimed correctly. but MENTION: the downside of it usuallym being dotted/speckled; looks a little worse, doesn’t hurt the digitization too much</p>
-<p>explain why digitizing is good!!!! for study of structure, phylogenetic analysis, etc.</p>
-<p>the abundance of lactrodectus in my backyard</p>
+<p>coming soon!</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="web1.jpg" class="lightbox" data-glightbox="description: .lightbox-desc-1" data-gallery="a" title="Latrodectus geometricus in LA."><img src="web1.jpg" class="img-fluid figure-img" alt="Latrodectus geometricus in LA."></a></p>
 <figcaption>Latrodectus geometricus in LA.</figcaption>
 </figure>
 </div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="web2.jpeg" class="lightbox" data-glightbox="description: .lightbox-desc-2" data-gallery="a" title="Unknown spider in Washington State, perhaps Neriene sp."><img src="web2.jpeg" class="img-fluid figure-img" alt="Unknown spider in Washington State, perhaps Neriene sp."></a></p>
-<figcaption>Unknown spider in Washington State, perhaps Neriene sp.</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="web3.jpeg" class="lightbox" data-glightbox="description: .lightbox-desc-3" data-gallery="a" title="It even works in dim light."><img src="web3.jpeg" class="img-fluid figure-img" alt="It even works in dim light."></a></p>
-<figcaption>It even works in dim light.</figcaption>
-</figure>
-</div>
-<section id="background" class="level2">
-<h2 class="anchored" data-anchor-id="background">Background</h2>
-<p>As far as I can tell, there’s been remarkably little effort to in the past decade to digitize 3D spider webs (while 2D webs have long been cataloged and analyzed). Existing techniques<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> are inconvenient and limited to controlled environments<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. Thus, my technique aims to be maximally convenient, to allow for the study of webs in the field.</p>
-<p>Flash-based web photography, especially illuminating dew, is quite common for photographing webs. However, sufficiently illuminating the web without bathing the background in bright light is nearly impossible, which makes it infeasible to collect very many angles of the web.</p>
-</section>
-<section id="methods" class="level2">
-<h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p>My technique is as simple as coating the web in a fluorescent substance, and illuminating it with a UV light. By ensuring that the substance only gathers in significant amounts on the web, the background remains dark (or at least far less fluorescent than the web), allowing the web to be imaged at all angles. Additionally, when the background does not match the color of fluorescence, the web can be isolated even from a relatively bright background via color keying.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="demo.webm" class="lightbox" data-glightbox="description: .lightbox-desc-4" data-gallery="quarto-lightbox-gallery-4" title="The technique in action on a dense-surface web."><video src="demo.webm" class="img-fluid" controls=""></video></a><a href="demo.webm">The technique in action on a dense-surface web.</a></p>
-<figcaption>The technique in action on a dense-surface web.</figcaption>
-</figure>
-</div>
-<p>This method can be performed with household materials; I use a spray bottle<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> of yellow highlighter foam soaked in water<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>, along with a $3 365nm UV light<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>.</p>
-<p><a href="glow1.jpeg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="glow1.jpeg" class="img-fluid"></a></p>
-</section>
-<section id="digitization" class="level2">
-<h2 class="anchored" data-anchor-id="digitization">Digitization</h2>
-<p>The ability for this technique to produce high-resolution images and video of webs at essentially any angle opens the door for classical structure-from-motion techniques— in fact, this sort of near-idealized wireframe is one of the easiest structures to perform this on.</p>
-<p>As a proof of concept, I brute-forced this .obj with Claude from a few poor-quality videos I took before leaving home. It’s clearly very close to the real web, and can be overlaid onto the footage to demonstrate this quantitatively. Verification of a digitized web is easy— the hard part is generating it in the first place.</p>
-
-
-
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
-
-
-
-  <model-viewer src="web.glb" camera-controls="" auto-rotate="" style="background-color: #444444; width: 100%; height: 500px;">
-  </model-viewer>
-
-
-
-<hr>
-<p>It should be noted: computer vision techniques only work as far as the resolution of the camera goes, so webs with too much detail— like the dome web from before— cannot be digitized as a in this way<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>. However, techniques for digitizing webs as a <em>surface</em>— e.g., modeling the funnel of a funnel-web spider— may be feasible<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>.</p>
-</section>
-<section id="drama-the-project-freezes." class="level2">
-<h2 class="anchored" data-anchor-id="drama-the-project-freezes.">Drama! The project freezes.</h2>
-<p>Unfortunately, the spiders at college only produce planar webs, and the Lactrodectus had mostly retired for the winter by the time I returned home. This left me with almost no footage to use for developing a proper digitization pipeline. In its absence, I had Claude create a corpus of simulated footage— this worked remarkably well and allowed us to develop most of the pipeline, but it still needs real footage for tuning, so the project is frozen until at least next spring<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>.</p>
-<p>On a similar note, I was planning on doing some formal work with the technique— perhaps a methods paper comparing the structure of the Lactrodectus individuals’ webs in my backyard— but can’t really do it until the spiders return.</p>
 
 
 <div class="hidden" aria-hidden="true">
 <span class="glightbox-desc lightbox-desc-1">Latrodectus geometricus in LA.</span>
-<span class="glightbox-desc lightbox-desc-2">Unknown spider in Washington State, perhaps Neriene sp.</span>
-<span class="glightbox-desc lightbox-desc-3">It even works in dim light.</span>
-<span class="glightbox-desc lightbox-desc-4">The technique in action on a dense-surface web.</span>
 </div>
-</section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
-
-<ol>
-<li id="fn1"><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6170774/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6170774/</a>. I couldn’t find a more recent paper!<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>And appear to have used suboptimal techniques for skeleton detection, which undermines their whole analysis.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Formerly a bottle of lens cleaner for glasses.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>Breaking a highlighter in half yields a highlighter-fluid-soaked pad; simply submerge this in water and mix. The resulting solution will fluoresce strongly and is as non-toxic as the highlighter (which are typically regulated to be non-toxic, given their intended market for schoolchildren).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>The more common 395nm lights should be avoided as they emit more visible light, which illuminates the background more.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>Nor can they be digitized by the cited paper, which also relied on computer vision.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>Albeit harder to interpret than the nice networks found in sparse 2D and 3D webs.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>Or if someone asks nicely for me to release a beta.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
