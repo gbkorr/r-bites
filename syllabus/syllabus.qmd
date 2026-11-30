@@ -5,50 +5,123 @@ date-format: 'MMMM YYYY'
 format: 
   html:
     toc: true
+    toc-depth: 3
+    toc-expand: true
 ---
-	
-After getting experienced with agentic coding and project management, .......
+
+Using agentic coding effectively takes quite a bit of nuance and experience, and the best way to teach people this is to have them do their own projects and critically reflect on the results and process. I realized this after several months packed with agentic coding projects— suddenly, I got the urge to share this skill I'd built with peers.
+
+And so this course plan was born— to give myself and others a framework for teaching agentic coding *though doing*, building on how I myself learned it. I intend to use it to teach a course in the Spring. The article provides: 1.) the **purpose, goals, and logistics** (prereqs and grading) of the course, and 2.) a **detailed weekly plan** of course content and assignments.
+
+This article and plan was written entirely without the use of AI. A hybrid approach, like having an AI peer-review the course plan, would likely improve it— but as my first time designing and teaching such a course, I want to figure things out myself.
+
+
+WRITE A REASONING SECTION FOR CONTENT AND HW EACH WEEK
+
+### Contents
+[Purpose, Goals, and Learning Outcomes](#purpose) <br>
+[Grades and Prerequisites](#grades) <br>
+[Course Plan](#course-plan)
+
+
+# Purpose
+The aim of this course is to give students the opportunity to develop skills, familiarity, and intuition about using agentic AI, through small coding projects, lectures, and a heavy focus on class and group discussion. Targeted lectures and assignments build experience with topics like "What does AI struggle with [in the context of software development]?" and "How does AI generate usable code?".
+
+Each of these three pathways— projects, discussions, and lectures— plays an important role in the course. Hands-on experience using AI to code builds several skills, including general intuition on how to prompt AI and how to independently manage and share small coding projects. Discussions about their work and experiences in the class train students to critically analyze AI output and think more deeply about their role as creators and sharers of software. Lectures introduce key ideas and mechanics about AI that should inform the students' work and discussions.
+
+Learning goals may include:
+
+- Student has a clear sense of **how and why to create software** using AI.
+- Student is capable of and confident in of **sharing and defending projects** they've created.
+- Student is comfortable **discussing AI** with peers.
+- Student **understands the background** behind state-of-the-art AI (training, companies, mechanics), and how it influences the tools they use.
+- Student is capable of using AI to aid constructively[^cons] in **learning new concepts**.
+
+[^cons]: Constructively, by augmenting their ability to think and figure things out— rather than destructively, where the AI just tells them the answer.
+
+Out of scope:
+
+- Large project management. This is a particularly relevant skill for AI[^aiwhy], but not the focus of this class. The class prepares students well for, say, a large independent project using agentic coding in the semester after they take the course, which would develop this skill.
+- Coverage of other frontier AI providers (i.e. GPT, Gemini, Grok), mainly out of convenience[^con]. Nearly all the skills learned in class[^b] will be directly transferable to other providers, so it's not particularly important. The important skill of "being able to compare two agents" is already practiced through comparison with open-weights models in week 6.
+
+[^b]: With the exception of `/btw`.
+[^con]: Properly comparing Claude Code with its alternatives would require setting up accounts for each provider, which would add a significant amount of extra hassle and cost to the course.
+[^aiwhy]: Since it's something AI still struggles with, and it's critically important for doing work.
+
+## Grades
+The workload is designed with the expectation that students will be able to complete all assignments in a reasonable amount of time (~2+ hours per week). This course is designed to leave the door open for students to "get out what they put in"; that is, learn more the more effort they put in, and provide them with opportunities to spend much more time on their work than is required.
+
+If necessary, grades can be assigned based on the following criteria:
+
+- How many of the assignments did the student turn in? 
+- Did the student interact critically with their work in their reflections?
+- Did the student engage with in-class discussions?
+- A rubric for the final project.
+
+## Prerequisites
+This course is designed around "coders learning agentic coding".  who are already familiar with tech. 
+
+Students should be required to have some coding experience, so that they can effectively evaluate Claude's work. CLI/web background is recommended but not required, and this course will develop some of that background[^weks].
+
+[^weks]: Especially weeks 1 and 5, respectively.
+
+will need some knowledge of a coding language, to allow them to evaluate Claude's work.
 
 knowledge of any coding language is required for the course— the students need something to compare with
 
-no AI used to write this/brainstorm!
 
+# Course Plan
+The plan is structured by week, and should meet once or twice per week.
 
-"look everything up. ask AI about it. In an age where AI can do most of the things you can, asking questions is one of the most important things you can do to keep your mind sharp."
+Each week has a description of:
+- an overview of the week's topics and goals,
+- the homework assigned that week (due by the next week), and
+- learning goals for the week, and how the week's topics and homework address them.
 
+The lectures and discussions themselves (i.e. presentations, question lists) are left for the instructor to design; the course plan only describes what they should cover. In the future, I may share the lecture and discussion notes I end up using in another article.
 
+My college operates on a 10-week Quarter system, so that's what this course uses. The assignments and ideas here should be easy to modify to fit a semester[^stretch], or a ChatGPT-based class, or an asynchronous course with forum-based discussions, etc.
+
+[^stretch]: Most of the topics could easily be stretched over multiple weeks and cover more content.
 
 ## Week 1: Course Introduction
-The point of this week is getting settled and introducing the students to their dev environment. Students should be given access to a shared Claude Max plan, or individual Pro plans; the course will focus on Opus 5.5. Discussion will mainly be limited to personal introductions and an explanation of the course.
+The point of this week is getting settled and introducing the students to their development environment, i.e. a computer with Claude Code. Students should be given access to a shared Claude Max plan, or individual Pro plans; the course will focus on the most recent Opus model (5.5, at the time of writing). Discussion this week will mainly be limited to personal introductions and an explanation of the course.
 
 :::{.callout-note title="Homework"}
-Get your dev environment set up and gain some familiarity with Claude Code (CC). Ask it to make a port of the game Snake in a language you know.
-
-NOT HAPPY WITH AN ARTIFACT- SHOULD ONLY BE FOR WEBWORK
-
-Then, tell Claude to port it to an "artifact"— this is a webpage connected to your account that can easily be shared via URL[^art]. Set the artifact to be viewable by anyone with the link (`Share` -> `Only you` -> `Anyone with the link`) and submit it to this assignment.
+Get your dev environment set up and gain some familiarity with Claude Code (CC). Ask it to make a port of the game Snake in a language you know, and submit the code and a few screenshots to this assignment.
 :::
-[^art]: If the students are on a shared Max plan, this also makes it easy for the instructor to view their projects all at once by viewing the account's artifacts.
 
+:::{.callout-tip title="Learning Goals and Reasoning (click to expand)" collapse=true}
+TODO
+:::
 
 ## Week 2: Workshop and First Impressions
 This week is dedicated to making sure students are familiar and comfortable with the dev environment. Often, some students need extra help to get familiar with things in coding-related classes or they'll fall behind right at the start.
 
-Group/class discussions of first impressions, and a short in-class activity running CC to make sure everyone has it working (with the instructor going around to help anyone who needs it). Activity e.g.: "Ask Claude to generate a meme. This is an intentionally silly assignment."[^amuse]
+Group/class discussions of first impressions of agentic coding from last week's homework, and a short in-class activity running CC to make sure everyone has it working (with the instructor going around to help anyone who needs it). Activity e.g.: "Ask Claude to generate a meme. This is an intentionally silly assignment."[^amuse]
 
 [^amuse]: The students will amuse themselves with the (probably poor) results.
+
+This week should also introduce the `/btw` command[^btw], and briefly discuss the importance of using it and Google to learn more about the concepts Claude mentions. I recommend sharing this quote I wrote:
+
+> Look everything up. Ask AI about it. In an age where AI can do most of the things you can, asking questions is one of the most important things you can do to keep your mind sharp.
+
+[^btw]: Which allows the user to ask Claude questions without interrupting the main session. Any time a student encounters a concept or word they're unfamiliar with, they should consider looking it up or asking Claude instead of just skipping over it.
 
 :::{.callout-note title="Homework"}
 Do a small project. This will be the first of many.
 
 Example projects:
+
 - a tool that makes randomized ASCII cathedrals
 - an interactive PNG steganography demo or video
 - data visualization of the college's spending or student/class/subject distribution
 
 Write up a small description of what you built, any insight you gained along the way, and include some screenshots of the project. Some things to think about:
+
 - How well do you understand what you made? How much does it matter?
 - How well does it work? How easy would it be for you, others, or another AI to maintain or mod?
+- Anything interesting you learned from `/btw` while making it?
 
 (The instructor is recommended to respond with follow-up questions and/or discussion to each student's submission; the goal is to get them to think more about what they've made.)
 :::
@@ -60,7 +133,7 @@ General outline:
 
 - **Basic LLM mechanics**: Your prompt is injected into a "chat template", and the model predicts the response of a "helpful AI agent" within that template.
 - **Training background**: Basic background about training: raw word prediction (on what corpus?) + some reinforcement learning to be a servile assistant and code/problem-solve better.
-- **Agentic Harnesses**: How do you turn a chatbot/word predictor into programmer? Let it execute bash, but be careful! 
+- **Agentic Harnesses**: How do you turn a chatbot/word predictor into a coder? Let it execute bash, but be careful!
 
 And the bonus topic below. This could also be saved for the Local AI week.
 
@@ -73,7 +146,7 @@ Do another small project, or make a signficant refinement or expansion to last w
 :::
 
 ## Week 4: Open Discussion and Project Sharing
-Classes will typically start with short presentations/discussions of projects from the previous week (by anyone who feels like sharing), with a strict time budget (e.g. first 30 minutes of class).[^sort]
+Classes each week will typically start with short presentations/discussions of projects from the previous week (by anyone who feels like sharing), with a strict time budget (e.g. first 30 minutes of class).[^sort]
 
 [^sort]: The students will sort out who wants to and gets time to present; the goal is to spark discussion and sharing, not to give everyone presentation practice. (The final project is the one indended for presentation practice.)
 
@@ -84,6 +157,123 @@ Do another small project, or make a signficant refinement or expansion to last w
 :::
 
 ## Week 5: Web Work
+This week focuses on frontend and deployment— "you have a webpage, how do you get it to people?".
+
+Lecture on serving a webpage locally to `https://localhost:8000` with `python3 -m http.server`, and what you need to do to actually make a webpage public to the internet. (Incl. Claude artifacts, great for sharing in-progress projects with people; just not a permanent release solution)
+
+This is also a good opportunity to let a student lead the lecture, since someone in the class is likely to be experienced with this topic.
+
+:::{.callout-note title="Homework"}
+Take a project from a previous week, and port it to run as a webpage, client-side (e.g. with Javascript or WASM). (Or make a new project that runs in the browser.)
+
+
+Then, tell Claude to port it to an "artifact"— this is a webpage connected to your account that can easily be shared via URL[^art]. Set the artifact to be viewable by anyone with the link (`Share` -> `Only you` -> `Anyone with the link`) and submit it to this assignment.
+
+[^art]: If the students are on a shared Max plan, this also makes it easy for the instructor to view their projects all at once by viewing the account's artifacts.
+
+
+THIS TEACHEST THEM TO MAKE WEB STUFF AND ARTIFACT
+:::
+
+## Week 6: Local AI
+This week covers[^how] local AI— what it is (open-weights and inference software), its implications (what will happen to datacenters when local AI gets more powerful and accessible?), and political concerns (Chinese models, cyber safety).
+
+[^how]: via lecture, an article, or "find and read information on your own to share in the group discussion"
+
+:::{.callout-note title="Homework"}
+Pick a project from a prior week, and redo it from scratch using OpenCode. Compare and contrast your results with the original project:
+
+- What open-weights model did you use?
+- What did it struggle with?
+- What was it able to do on par with Claude? 
+
+
+NEEDS INFO ON HOW TO SET UP
+:::
+
+
+:::{.callout-tip title="Learning Goals and Reasoning" collapse=true}
+
+compare with 
+
+
+Concerns: 
+hard to set up! unless class is all on one ssh
+
+:::
+
+
+## Week 7: Subagents
+At this point, the class has covered the most relevant topics. The remaining weeks can be lower-key project/finals work, discussions, and lectures on assorted material. This week's content focuses on subagents: why they exist[^ex], where they're useful, and the extent to which a user should be telling the agent how to use them (Claude typically manages them well on its own now). This can also mention workflows— a niche CC tool, but brings up a big question to discuss: when should automated, *repetitive* work use a deterministic pipeline vs. a group of agents? This is more nuanced than it seems.
+
+[^ex]: Context management, weaker models for easier tasks, etc. Could also touch on session forks, though that's a bit underexplored at the moment.
+
+:::{.callout-note title="Homework"}
+Skim or read [https://metr.org/hugging-face-incident-report-aug-2026.pdf](https://metr.org/hugging-face-incident-report-aug-2026.pdf) for us to discuss next week. Start by reading page 3, which gives an overview of the paper and links to different sections that may be of interest.
+:::
+
+:::{.callout-tip title="Learning Goals and Reasoning (click to expand)" collapse=true}
+the paper is interesting enough that students shouldn't need an assignment for it. If necessary, a simple reflection/comments on the paper could work
+:::
+
+
+
+discussion of "how will things be distributed in the future? OSS doesn't matter much when anyone can reimplement by themselves— should they? (that might even be MORE secure)
+
+prompt caching where? might need a more detailed week for it. and `/context`
+econonmical token usage, after subagents. prompt caching, etc
+
+for the first project homework, link a short guide I write of "how to come up with a fun project"
+
+still need "have claude describe something you're unfamiliar with"
+
+## Week 9: Oral Presentations
+This week is dedicated to presentations of the final. The final should be introduced several weeks prior, perhaps week 4 or 6. The final is described in the next section.
+
+:::{.callout-note title="Homework"}
+TODO 
+reflect on your time in this class.  write about it and submit to this assignment, and be prepared to discuss the class next week
+
+:::
+
+## Final Assessment (todo)
+The final assessment is a 1-on-1 oral presentation focusing on "using AI to learn a new skill".  AND PRACTICING TEACHING
+
+:::{.callout-note title="Final"}
+Pick a topic in computer science you're interested in, but somewhat unfamiliar with. The goal of the final is for you to learn about that topic *using Claude* rather than a textbook or online documentation, and to *re-teach what you learned* to me in an oral presentation in Week 9.
+
+Example topics:
+
+- basic computer architecture (x86, ARM)
+- the purpose of each pin on a microcontroller 
+- web design (HTML, CSS, Javascript, WASM, web workers)
+- elliptic curve cryptography
+
+
+recommended:
+- quizzes/flashcards?
+- interactive learning+questions (ask questions! it's how you learn!)?
+- ask for an interactive artifact and diagrams to help undersand how it works
+
+
+:::
+
+
+PROGRAMMING skill, like USB smth or etc.
+can't just reuse claude's resources
+suuuuper good practice
+note that this will be very tough for some students, so it shouldn't be weighted too heavily; it's a high-deviation assignment
+
+
+Backup: in the case where the instructor doesn't have the time to meet individually with students, the final can just be a traditional "do a large project, and present it to the class". (Or even "pick your favorite project you did for this class, and present it")
+
+
+## Week 10: Retrospective Discussions
+
+courses often have students write a reflection of what they learned in a class, but it's much rarer to see this done as a group discussion. ave students write that reflection and then discuss it in class after submitting
+
+not just what they learned, but what was the class like? what did they enjoy? etc.
+
 
 
 

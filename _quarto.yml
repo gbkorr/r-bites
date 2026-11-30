@@ -6,6 +6,7 @@ project:
     - morstdio/morstdio.mp4
     - conference/gesticulation.mov
     - flipphone-r/phonemarkdown.html
+    - spider/web.glb
 
 website:
   title: "<i class='bi bi-hexagon'></i>&nbsp;&nbsp;R Bites"

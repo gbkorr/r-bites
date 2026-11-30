@@ -1,0 +1,92 @@
+---
+title: "Spider Web Digitization"
+date: November 2026
+date-format: 'MMMM YYYY'
+format: 
+  html:
+    toc: true
+lightbox: true
+---
+
+
+
+at [395]: The aerosolized water sticks quite well to different webs, covering areas almost entirely when aimed correctly. 
+but MENTION: the downside of it usuallym being dotted/speckled; looks a little worse, doesn't hurt the digitization too much
+
+
+explain why digitizing is good!!!! for study of structure, phylogenetic analysis, etc.
+
+the abundance of lactrodectus in my backyard
+
+
+![Latrodectus geometricus in LA.](web1.jpg){group="a"}
+
+
+
+![Unknown spider in Washington State, perhaps Neriene sp.](web2.jpeg){group="a"}
+
+![It even works in dim light.](web3.jpeg){group="a"}
+
+
+## Background
+As far as I can tell, there's been remarkably little effort to in the past decade to digitize 3D spider webs (while 2D webs have long been cataloged and analyzed). Existing techniques[^cit] are inconvenient and limited to controlled environments[^and]. Thus, my technique aims to be maximally convenient, to allow for the study of webs in the field. 
+
+Flash-based web photography, especially illuminating dew, is quite common for photographing webs. However, sufficiently illuminating the web without bathing the background in bright light is nearly impossible, which makes it infeasible to collect very many angles of the web.
+
+[^cit]: [https://pmc.ncbi.nlm.nih.gov/articles/PMC6170774/](https://pmc.ncbi.nlm.nih.gov/articles/PMC6170774/). I couldn't find a more recent paper!
+[^and]: And appear to have used suboptimal techniques for skeleton detection, which undermines their whole analysis.
+
+## Methods
+My technique is as simple as coating the web in a fluorescent substance, and illuminating it with a UV light. By ensuring that the substance only gathers in significant amounts on the web, the background remains dark (or at least far less fluorescent than the web), allowing the web to be imaged at all angles. Additionally, when the background does not match the color of fluorescence, the web can be isolated even from a relatively bright background via color keying.
+
+![The technique in action on a dense-surface web.](demo.webm)
+
+This method can be performed with household materials; I use a spray bottle[^eyes] of yellow highlighter foam soaked in water[^foam], along with a $3 365nm UV light[^395].
+
+
+![](glow1.jpeg)
+
+[^eyes]: Formerly a bottle of lens cleaner for glasses.
+[^foam]: Breaking a highlighter in half yields a highlighter-fluid-soaked pad; simply submerge this in water and mix. The resulting solution will fluoresce strongly and is as non-toxic as the highlighter (which are typically regulated to be non-toxic, given their intended market for schoolchildren).
+
+[^395]: The more common 395nm lights should be avoided as they emit more visible light, which illuminates the background more.
+
+## Digitization
+The ability for this technique to produce high-resolution images and video of webs at essentially any angle opens the door for classical structure-from-motion techniques— in fact, this sort of near-idealized wireframe is one of the easiest structures to perform this on.
+
+As a proof of concept, I brute-forced this .obj with Claude from a few poor-quality videos I took before leaving home. It's was clearly very close to the real web, and can be overlaid onto the footage to demonstrate this quantitatively. Verification of a digitized web is easy— the hard part is generating it in the first place.
+
+```{=html}
+<!DOCTYPE html>
+<html>
+<head>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <model-viewer
+    src="web.glb"
+    camera-controls 
+    auto-rotate 
+    style="background-color: #444444; width: 100%; height: 500px;">
+  </model-viewer>
+
+</body>
+</html>
+```
+
+---
+
+It should be noted: computer vision techniques only work as far as the resolution of the camera goes, so webs with too much detail— like the dome web from before— cannot be digitized as a in this way[^way]. However, techniques for digitizing webs as a *surface*— e.g., modeling the funnel of a funnel-web spider— may be feasible[^boring].
+
+[^way]: Nor can they be digitized by the cited paper, which also relied on computer vision.
+[^boring]: Albeit harder to interpret than the nice networks found in sparse 2D and 3D webs.
+
+## Drama! The project freezes.
+Unfortunately, the spiders at college only produce planar webs, and the Lactrodectus had mostly retired for the winter by the time I returned home. This left me with almost no footage to use for developing a proper digitization pipeline. In its absence, I had Claude create a corpus of simulated footage— this worked remarkably well and allowed us to develop most of the pipeline, but it still needs real footage for tuning, so the project is frozen until at least next spring[^spring].
+
+[^spring]: Or if someone asks nicely for me to release a beta.
+
+On a similar note, I was planning on doing some formal work with the technique— perhaps a methods paper comparing the structure of the Lactrodectus individuals' webs in my backyard— but can't really do it until the spiders return.
+
+

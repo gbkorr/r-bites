@@ -102,14 +102,24 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">AI Course Plan</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../spider/spider.html"><i class="bi bi-bug" role="img">
+</i> 
+ <span class="dropdown-text">Spiderweb Digitization</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../bespoke/bespoke.html"><i class="bi bi-journal-bookmark-fill" role="img">
+</i> 
+ <span class="dropdown-text">Morse E-Reader *</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../colony/colony.html"><i class="bi bi-bucket" role="img">
+</i> 
+ <span class="dropdown-text">Bucket-Brigade Inference *</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../shipworks/shipworks.html"><i class="bi bi-airplane-fill" role="img">
 </i> 
  <span class="dropdown-text">Web Shipbuilder *</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../colony/colony.html"><i class="bi bi-bucket-fill" role="img">
-</i> 
- <span class="dropdown-text">Bucket-Brigade Inference *</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../gardner/gardner.html"><i class="bi bi-book" role="img">
@@ -277,7 +287,7 @@ ul.task-list li input[type="checkbox"] {
 <p>This was a good opportunity to experiment with AI for rapid prototyping and development. I wrote up the specification above (with a good bit more detail) and first asked Claude to visualize it:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="claude-diagram.gif" class="lightbox" data-glightbox="description: .lightbox-desc-1" data-gallery="quarto-lightbox-gallery-1" title="diagram by claude"><img src="claude-diagram.gif" class="img-fluid figure-img" alt="diagram by claude"></a></p>
+<p><a href="claude-diagram.gif" class="lightbox" data-gallery="quarto-lightbox-gallery-1" data-glightbox="description: .lightbox-desc-1" title="diagram by claude"><img src="claude-diagram.gif" class="img-fluid figure-img" alt="diagram by claude"></a></p>
 <figcaption>diagram by claude</figcaption>
 </figure>
 </div>
@@ -287,7 +297,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Before that, I had gotten sick of the default Claude aesthetic and suggested changing it to a sort of intentionally kitschy ant theming. It’s amazing how much a silly difference like this (or a new IDE, etc.) can change the vibe of a project you’re working on.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="v2.jpeg" class="lightbox" data-glightbox="description: .lightbox-desc-4" data-gallery="quarto-lightbox-gallery-4" title="UI v2 deployed onsite testing with a single ant."><img src="v2.jpeg" class="img-fluid figure-img" alt="UI v2 deployed onsite testing with a single ant."></a></p>
+<p><a href="v2.jpeg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" data-glightbox="description: .lightbox-desc-4" title="UI v2 deployed onsite testing with a single ant."><img src="v2.jpeg" class="img-fluid figure-img" alt="UI v2 deployed onsite testing with a single ant."></a></p>
 <figcaption>UI v2 deployed onsite testing with a single ant.</figcaption>
 </figure>
 </div>
@@ -748,7 +758,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"selector":".lightbox","closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"selector":".lightbox","loop":false,"descPosition":"bottom","closeEffect":"zoom","openEffect":"zoom"});
 window.onload = () => {
   lightboxQuarto.on('slide_before_load', (data) => {
     const { slideIndex, slideNode, slideConfig, player, trigger } = data;

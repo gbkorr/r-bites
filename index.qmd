@@ -24,11 +24,15 @@ A **course plan** for teaching agentic coding. [link](syllabus/syllabus.qmd)
 
 <br clear="left">
 
+<img class='thumbnail' src=images/spider.jpg>
+
+A new technique for **illuminating spiderwebs**, and discussion of their digitization. [link](spider/spider.qmd)
+
+<br clear="left">
+
 <img class='thumbnail' src=images/morsereader.png>
 
-\* A **Morse e-reader** and short article on "Dr. Seuss and the Age of Bespoke Software".[^whoops] [link](bespoke/bespoke.qmd)
-
-[^whoops]: Which is less exciting than it sounds— I couldn't include much Seuss due to copyright!
+\* A **Morse e-reader** and some short musings on "the age of bespoke software". [link](bespoke/bespoke.qmd)
 
 <br clear="left">
 
@@ -147,6 +151,12 @@ Running **R on a flip phone**, and pushing to github from it. [link](flipphone-r
 <img class='thumbnail' src=images/video-player.gif>
 
 A lightweight set of functions to **render video in the RStudio console** at native framerate. [link](video-player/video-player.qmd)
+
+<br clear="left"/>
+
+<img class='thumbnail' src=images/rcade.png>
+
+A **game engine in base R**, with a full set of how-it-works articles. [link](https://gbkorr.github.io/rcade)
 
 <br clear="left"/>
 

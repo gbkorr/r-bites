@@ -23,7 +23,7 @@ So anyway, here's one of the more interesting things I made this month. I've con
 
 ![](day.png)
 
-I'd been listening to a lot of [bayan](https://en.wikipedia.org/wiki/Bayan_(accordion)) accordion [music](https://www.youtube.com/watch?v=pOAuR_UdA-U) this summer and had the idea to practive UI/UX/web vibe development by making a website that simulates the interface of the instrument. This would have the added benefit of giving me some practice and enjoyment playing the instrument before I buy one. I'd always wanted to make some web interfaces for instruments (I have a lot of world instrument experience), but never had the synthesizing background to make it happen.
+I'd been listening to a lot of [bayan](https://en.wikipedia.org/wiki/Bayan_(accordion)) accordion music this summer and had the idea to practive UI/UX/web vibe development by making a website that simulates the interface of the instrument. This would have the added benefit of giving me some practice and enjoyment playing the instrument before I buy one. I'd always wanted to make some web interfaces for instruments (I have a lot of world instrument experience), but never had the synthesizing background to make it happen.
 
 Unlike most European accordions, the bayan uses a button layout (far superior, imo) rather than a piano keyboard, and it happens to be organized with a stagger very similar to a computer keyboard. Making a website interface for a button accoridon isn't a new idea[^ex]^,^[^ex2], but I figured that with the power of vibe coding I could make a better one. Besides, those were regular old chromatic accordions— not bayans! The differentiating factor ended up being that I included a free bass system for the left hand, and I think my website has better polish/UX/timbre.
 
