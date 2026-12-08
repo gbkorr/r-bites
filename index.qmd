@@ -16,7 +16,7 @@ See my [Github](https://github.com/gbkorr) for more projects.
 
 #### *Recent Articles*:
 
-*November*
+*December*
 
 <img class='thumbnail' src=images/coming-soon.png>
 
@@ -24,7 +24,7 @@ A **course plan** for teaching agentic coding. [link](syllabus/syllabus.qmd)
 
 <br clear="left">
 
-*December*
+*November*
 
 <img class='thumbnail' src=images/spider.jpg>
 
