@@ -1,5 +1,5 @@
 ---
-title: "Spider Web Digitization"
+title: "Towards Spider Web Digitization"
 date: November 2026
 date-format: 'MMMM YYYY'
 format: 
@@ -8,22 +8,15 @@ format:
 lightbox: true
 ---
 
+This article gives an overview of a new (?) technique I developed for illuminating spiderwebs and a sneak peek into some work I've been doing with it. My goal is to eventually create a robust pipeline for digitizing sparse 3D spiderwebs, which would open the door to pretty interesting research— like "what web properties do and don't deviate between conspecifics"? Spiderweb digitization appears to be an underexplored field, likely due to its technical challenge and low utility.
 
+This project was spurred by the abundance of Brown Widow spiders (*Latrodectus geometricus*) in my backyard, which I discovered have an incredibly cool web structure (first picture below): they use long, vertical strands not to entrap prey, but to act as scaffolding for themselves to descend upon and bite their victims.
 
-at [395]: The aerosolized water sticks quite well to different webs, covering areas almost entirely when aimed correctly. 
-but MENTION: the downside of it usuallym being dotted/speckled; looks a little worse, doesn't hurt the digitization too much
-
-
-explain why digitizing is good!!!! for study of structure, phylogenetic analysis, etc.
-
-the abundance of lactrodectus in my backyard
-
-
-![Latrodectus geometricus in LA.](web1.jpg){group="a"}
+![*Latrodectus geometricus* in LA.](web1.jpg){group="a"}
 
 
 
-![Unknown spider in Washington State, perhaps Neriene sp.](web2.jpeg){group="a"}
+![Unknown spider in Washington State, perhaps *Neriene sp.*](web2.jpeg){group="a"}
 
 ![It even works in dim light.](web3.jpeg){group="a"}
 
@@ -41,7 +34,7 @@ My technique is as simple as coating the web in a fluorescent substance, and ill
 
 ![The technique in action on a dense-surface web.](demo.webm)
 
-This method can be performed with household materials; I use a spray bottle[^eyes] of yellow highlighter foam soaked in water[^foam], along with a $3 365nm UV light[^395].
+This method can be performed with household materials; I use a spray bottle[^eyes] of yellow highlighter foam soaked in water[^foam], along with a $3 365nm UV light[^395]. The aerosolized water sticks quite well to different webs, covering areas almost entirely when aimed correctly.
 
 
 ![](glow1.jpeg)
@@ -54,7 +47,7 @@ This method can be performed with household materials; I use a spray bottle[^eye
 ## Digitization
 The ability for this technique to produce high-resolution images and video of webs at essentially any angle opens the door for classical structure-from-motion techniques— in fact, this sort of near-idealized wireframe is one of the easiest structures to perform this on.
 
-As a proof of concept, I brute-forced this .obj with Claude from a few poor-quality videos I took before leaving home. It's was clearly very close to the real web, and can be overlaid onto the footage to demonstrate this quantitatively. Verification of a digitized web is easy— the hard part is generating it in the first place.
+As a proof of concept, I brute-forced this .obj with Claude from a few poor-quality videos I took before leaving home. It was clearly very close to the real web, and can be overlaid onto the footage to demonstrate this quantitatively. Verification of a digitized web is easy— the hard part is generating it in the first place.
 
 ```{=html}
 <!DOCTYPE html>
@@ -83,10 +76,10 @@ It should be noted: computer vision techniques only work as far as the resolutio
 [^boring]: Albeit harder to interpret than the nice networks found in sparse 2D and 3D webs.
 
 ## Drama! The project freezes.
-Unfortunately, the spiders at college only produce planar webs, and the Lactrodectus had mostly retired for the winter by the time I returned home. This left me with almost no footage to use for developing a proper digitization pipeline. In its absence, I had Claude create a corpus of simulated footage— this worked remarkably well and allowed us to develop most of the pipeline, but it still needs real footage for tuning, so the project is frozen until at least next spring[^spring].
+Unfortunately, the spiders at college only produce planar webs, and the *Latrodectus* had mostly retired for the winter by the time I returned home. This left me with almost no footage to use for developing a proper digitization pipeline. In its absence, I had Claude create a corpus of simulated footage— this worked remarkably well and allowed us to develop most of the pipeline, but it still needs real footage for tuning, so the project is frozen until at least next spring[^spring].
 
 [^spring]: Or if someone asks nicely for me to release a beta.
 
-On a similar note, I was planning on doing some formal work with the technique— perhaps a methods paper comparing the structure of the Lactrodectus individuals' webs in my backyard— but can't really do it until the spiders return.
+On a similar note, I was planning on doing some formal work with the technique— perhaps a methods paper comparing the structure of the *Latrodectus* individuals' webs in my backyard— but can't really do it until the spiders return.
 
 

@@ -126,6 +126,48 @@
     "text": "Limitations\nI didn’t include part info (shown on hover in the ingame editor— weight, cost, etc.), but I should probably add that at some point.\nThere are several niche mechanics I intentionally left out— their omission allows for a few minor things that wouldn’t be possible in the ingame editor, but the ships will still work ingame when imported. These are:\n\nmissile and flare occlusion\npower routing cutoff when not connected by hull\ncircular engine overlap checks\n\n\nnotes/todo: panning bug? with WASD and rightclick allow copy folders rendering: only render areas affected (raised, etc.) by the change; should make seva easier to work with\n\n\n\n\nTactical and Render view for dark and light mode.\nThe Sevastopol with its modules hidden.\nELINT occlusion on the Borey.\nThe qr-looking pattern in the background contains the ship data.\nThis card still imports despite being a half-scale JPEG of the original PNG!\nLoad menu preview.\nGallery view.\nA gallery exported in alphabetical order, in a two-page PDF viewer.\nThe mobile UI in light mode."
   },
   {
+    "objectID": "spider/spider.html",
+    "href": "spider/spider.html",
+    "title": "Towards Spider Web Digitization",
+    "section": "",
+    "text": "This article gives an overview of a new (?) technique I developed for illuminating spiderwebs and a sneak peek into some work I’ve been doing with it. My goal is to eventually create a robust pipeline for digitizing sparse 3D spiderwebs, which would open the door to pretty interesting research— like “what web properties do and don’t deviate between conspecifics”? Spiderweb digitization appears to be an underexplored field, likely due to its technical challenge and low utility.\nThis project was spurred by the abundance of Brown Widow spiders (Latrodectus geometricus) in my backyard, which I discovered have an incredibly cool web structure (first picture below): they use long, vertical strands not to entrap prey, but to act as scaffolding for themselves to descend upon and bite their victims."
+  },
+  {
+    "objectID": "spider/spider.html#background",
+    "href": "spider/spider.html#background",
+    "title": "Towards Spider Web Digitization",
+    "section": "Background",
+    "text": "Background\nAs far as I can tell, there’s been remarkably little effort to in the past decade to digitize 3D spider webs (while 2D webs have long been cataloged and analyzed). Existing techniques1 are inconvenient and limited to controlled environments2. Thus, my technique aims to be maximally convenient, to allow for the study of webs in the field.\nFlash-based web photography, especially illuminating dew, is quite common for photographing webs. However, sufficiently illuminating the web without bathing the background in bright light is nearly impossible, which makes it infeasible to collect very many angles of the web."
+  },
+  {
+    "objectID": "spider/spider.html#methods",
+    "href": "spider/spider.html#methods",
+    "title": "Towards Spider Web Digitization",
+    "section": "Methods",
+    "text": "Methods\nMy technique is as simple as coating the web in a fluorescent substance, and illuminating it with a UV light. By ensuring that the substance only gathers in significant amounts on the web, the background remains dark (or at least far less fluorescent than the web), allowing the web to be imaged at all angles. Additionally, when the background does not match the color of fluorescence, the web can be isolated even from a relatively bright background via color keying.\n\n\nThe technique in action on a dense-surface web.\nThe technique in action on a dense-surface web.\n\n\nThis method can be performed with household materials; I use a spray bottle3 of yellow highlighter foam soaked in water4, along with a $3 365nm UV light5. The aerosolized water sticks quite well to different webs, covering areas almost entirely when aimed correctly."
+  },
+  {
+    "objectID": "spider/spider.html#digitization",
+    "href": "spider/spider.html#digitization",
+    "title": "Towards Spider Web Digitization",
+    "section": "Digitization",
+    "text": "Digitization\nThe ability for this technique to produce high-resolution images and video of webs at essentially any angle opens the door for classical structure-from-motion techniques— in fact, this sort of near-idealized wireframe is one of the easiest structures to perform this on.\nAs a proof of concept, I brute-forced this .obj with Claude from a few poor-quality videos I took before leaving home. It was clearly very close to the real web, and can be overlaid onto the footage to demonstrate this quantitatively. Verification of a digitized web is easy— the hard part is generating it in the first place.\n\n\n\n\n\n\n\n  \n  \n\n\n\n\nIt should be noted: computer vision techniques only work as far as the resolution of the camera goes, so webs with too much detail— like the dome web from before— cannot be digitized as a in this way6. However, techniques for digitizing webs as a surface— e.g., modeling the funnel of a funnel-web spider— may be feasible7."
+  },
+  {
+    "objectID": "spider/spider.html#drama-the-project-freezes.",
+    "href": "spider/spider.html#drama-the-project-freezes.",
+    "title": "Towards Spider Web Digitization",
+    "section": "Drama! The project freezes.",
+    "text": "Drama! The project freezes.\nUnfortunately, the spiders at college only produce planar webs, and the Latrodectus had mostly retired for the winter by the time I returned home. This left me with almost no footage to use for developing a proper digitization pipeline. In its absence, I had Claude create a corpus of simulated footage— this worked remarkably well and allowed us to develop most of the pipeline, but it still needs real footage for tuning, so the project is frozen until at least next spring8.\nOn a similar note, I was planning on doing some formal work with the technique— perhaps a methods paper comparing the structure of the Latrodectus individuals’ webs in my backyard— but can’t really do it until the spiders return.\n\n\n\nLatrodectus geometricus in LA.\nUnknown spider in Washington State, perhaps Neriene sp.\nIt even works in dim light.\nThe technique in action on a dense-surface web."
+  },
+  {
+    "objectID": "spider/spider.html#footnotes",
+    "href": "spider/spider.html#footnotes",
+    "title": "Towards Spider Web Digitization",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6170774/. I couldn’t find a more recent paper!↩︎\nAnd appear to have used suboptimal techniques for skeleton detection, which undermines their whole analysis.↩︎\nFormerly a bottle of lens cleaner for glasses.↩︎\nBreaking a highlighter in half yields a highlighter-fluid-soaked pad; simply submerge this in water and mix. The resulting solution will fluoresce strongly and is as non-toxic as the highlighter (which are typically regulated to be non-toxic, given their intended market for schoolchildren).↩︎\nThe more common 395nm lights should be avoided as they emit more visible light, which illuminates the background more.↩︎\nNor can they be digitized by the cited paper, which also relied on computer vision.↩︎\nAlbeit harder to interpret than the nice networks found in sparse 2D and 3D webs.↩︎\nOr if someone asks nicely for me to release a beta.↩︎"
+  },
+  {
     "objectID": "rollingwater/rollingwater.html",
     "href": "rollingwater/rollingwater.html",
     "title": "Rollingwater: a Full Keyboard in 4 Keys",
@@ -658,6 +700,13 @@
     "text": "Here’s a project I worked on for most of October. The idea is to have a protocol for distributed, “bucket-brigade inference”, where each machine contains only part of a GGUF and the network passes a token’s activations through each node to generate the next token.\nI got it working, with the computer lab computers able to join the network and run inference just by running a .bat file served by the other nodes. But the inference ended up being so slow that I couldn’t come up with anything interesting to do with the network…\nAnyway, here’s some details about the protocol. This one felt a little weird to write compared to some of the other articles I’ve made, but maybe it’ll be interesting."
   },
   {
+    "objectID": "colony/colony.html#distributed-inference",
+    "href": "colony/colony.html#distributed-inference",
+    "title": "Colony: Bucket-Brigade Inference",
+    "section": "Distributed Inference",
+    "text": "Distributed Inference\nDistributed inference is a bit of a canonical idea— both in general (Anthropic made a post about it recently) and as a solution to the RAM issue. “If you need the whole model in RAM and don’t have enough RAM on one machine, why not split the model between multiple machines?” The time cost of transfering data between machines during inference is actually minimal, so this is more feasible than you might think— it’s not much that worse than running inference on a single machine.\nWhere it really gains something is in parallelization— unlike a single machine, which can only stream its weights out of RAM for one token at a time, the machines on a distributed inference network can all stream their weights at once. Practically, this means each node can run inference on a separate token, all at the same time. But… inference is serial, so these tokens can’t belong to the same conversation. But this still allows for a much higher token throughput when the network is running inference for multiple agents at once.\nThere are several preexisting frameworks for distributed inference— including one that already ships with llamacpp— but Colony focuses specifically on being lightweight and easy to set up, and on taking advantage of that multi-agent throughput."
+  },
+  {
     "objectID": "colony/colony.html#specification",
     "href": "colony/colony.html#specification",
     "title": "Colony: Bucket-Brigade Inference",
@@ -753,7 +802,105 @@
     "href": "syllabus/syllabus.html",
     "title": "class",
     "section": "",
-    "text": "Using agentic coding effectively takes quite a bit of nuance and experience, and the best way to teach people this is to have them do their own projects and critically reflect on the results and process. I realized this after several months packed with agentic coding projects— suddenly, I got the urge to share this skill I’d built with peers.\nAnd so this course plan was born— to give myself and others a framework for teaching agentic coding though doing, building on how I myself learned it. I intend to use it to teach a course in the Spring. The article provides: 1.) the purpose, goals, and logistics (prereqs and grading) of the course, and 2.) a detailed weekly plan of course content and assignments.\nThis article and plan was written entirely without the use of AI. A hybrid approach, like having an AI peer-review the course plan, would likely improve it— but as my first time designing and teaching such a course, I want to figure things out myself.\nWRITE A REASONING SECTION FOR CONTENT AND HW EACH WEEK"
+    "text": "Using agentic coding effectively takes quite a bit of nuance and experience, and the best way to teach people this is to have them do their own projects and critically reflect on the results and process. I realized this after several months packed with agentic coding projects— suddenly, I got the urge to share this skill I’d built with peers.\nAnd so this course plan was born— to give myself and others a framework for teaching agentic coding though doing, building on how I myself learned it. I intend to use it to teach a course in the Spring. The article provides: 1.) the purpose, goals, and logistics (prereqs and grading) of the course, and 2.) a detailed weekly plan of course content and assignments.\nThis article and plan was written entirely without the use of AI. A hybrid approach, like having an AI peer-review the course plan, would likely improve it— but as my first time designing and teaching such a course, I want to figure things out myself."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#grades",
+    "href": "syllabus/syllabus.html#grades",
+    "title": "class",
+    "section": "Grades",
+    "text": "Grades\nThe workload is designed with the expectation that students will be able to complete all assignments in a reasonable amount of time (~2+ hours per week). This course is designed to leave the door open for students to “get out what they put in”; that is, learn more the more effort they put in, and provide them with opportunities to spend much more time on their work than is required.\nIf necessary, grades can be assigned based on the following criteria:\n\nHow many of the assignments did the student turn in?\nDid the student interact critically with their work in their reflections?\nDid the student engage with in-class discussions?\nA rubric for the final project."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#prerequisites-todo",
+    "href": "syllabus/syllabus.html#prerequisites-todo",
+    "title": "class",
+    "section": "Prerequisites TODO",
+    "text": "Prerequisites TODO\nThis course is designed around “coders learning agentic coding”. who are already familiar with tech.\nStudents should be required to have some coding experience, so that they can effectively evaluate Claude’s work. CLI/web background is recommended but not required, and this course will develop some of that background5.\nwill need some knowledge of a coding language, to allow them to evaluate Claude’s work.\nknowledge of any coding language is required for the course— the students need something to compare with"
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-1-course-introduction",
+    "href": "syllabus/syllabus.html#week-1-course-introduction",
+    "title": "class",
+    "section": "Week 1: Course Introduction",
+    "text": "Week 1: Course Introduction\nThe point of this week is getting settled and introducing the students to their development environment, i.e. a computer with Claude Code. Students should be given access to a shared Claude Max plan, or individual Pro plans; the course will focus on the most recent Opus model (5.5, at the time of writing). Discussion this week will mainly be limited to personal introductions and an explanation of the course.\n\n\n\n\n\n\nHomework\n\n\n\nGet your dev environment set up and gain some familiarity with Claude Code (CC). Ask it to make a port of the game Snake in a language you know, and submit the code and a few screenshots to this assignment.\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning (click to expand)\n\n\n\n\n\nA week uses a simple assignment to get the students comfortable with the dev environment and submission process.\nLearning goals: - Student can use Claude Code to create and test functioning code."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-2-workshop-and-first-impressions",
+    "href": "syllabus/syllabus.html#week-2-workshop-and-first-impressions",
+    "title": "class",
+    "section": "Week 2: Workshop and First Impressions",
+    "text": "Week 2: Workshop and First Impressions\nThis week is dedicated to making sure students are familiar and comfortable with the dev environment. Often, some students need extra help to get familiar with things in coding-related classes or they’ll fall behind right at the start.\nGroup/class discussions of first impressions of agentic coding from last week’s homework, and a short in-class activity running CC to make sure everyone has it working (with the instructor going around to help anyone who needs it). Activity e.g.: “Ask Claude to generate a meme. This is an intentionally silly assignment.”7\nThis week should also introduce the /btw command8, and briefly discuss the importance of using it and Google to learn more about the concepts Claude mentions. I recommend sharing this quote I wrote:\n\nLook everything up. Ask AI about it. In an age where AI can do most of the things you can, asking questions is one of the most important things you can do to keep your mind sharp.\n\n\n\n\n\n\n\nHomework\n\n\n\nDo a small project. This will be the first of many.\nExample projects:\n\na tool that makes randomized ASCII cathedrals\nan interactive PNG steganography demo or video\ndata visualization of the college’s spending or student/class/subject distribution\n\nWrite up a small description of what you built, any insight you gained along the way, and include some screenshots of the project. Some things to think about:\n\nHow well do you understand what you made? How much does it matter?\nHow well does it work? How easy would it be for you, others, or another AI to maintain or mod?\nAnything interesting you learned from /btw while making it?\n\n(The instructor is recommended to respond with follow-up questions and/or discussion to each student’s submission; the goal is to get them to think more about what they’ve made.)\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning (click to expand)\n\n\n\n\n\nSmall projects like these build the students’ ability to scope and complete small projects quickly. The submission writeups encourage students to take a closer look at their relationship with what they created, as well as analyzing its quality.\nLearning goals: - Student can come up with and deliver a small project in a short amount of time. - Student thinks critically about the output of an agent."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-3-llm-mechanics",
+    "href": "syllabus/syllabus.html#week-3-llm-mechanics",
+    "title": "class",
+    "section": "Week 3: LLM Mechanics",
+    "text": "Week 3: LLM Mechanics\nThis week is reserved for lectures or readings on how people’s prompts magically turn into working code— the mechanics behind LLMs and agentic work. Instructors should either find a premade guide about these, or, ideally, lecture on their own.\nGeneral outline:\n\nBasic LLM mechanics: Your prompt is injected into a “chat template”, and the model predicts the response of a “helpful AI agent” within that template.\nTraining background: Basic background about training: raw word prediction (on what corpus?) + some reinforcement learning to be a servile assistant and code/problem-solve better.\nAgentic Harnesses: How do you turn a chatbot/word predictor into a coder? Let it execute bash, but be careful!\n\nAnd the bonus topic below. This could also be saved for the Local AI week.\n\nLLM token prediction: How the model actually gets from the prompt to generated text; model architecture and RAM limitations. (interesting, but not particularly important; some students may find it satisfying or intriguing to know)\n\n\n\n\n\n\n\nHomework\n\n\n\nDo another small project, or make a significant refinement or expansion to last week’s.\n(Each project assignment should copy the “Write up a small description of what you built… Some things to think about: …” instructions for submission and writeup.)\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning (click to expand)\n\n\n\n\n\nHaving an understanding (even a shallow one) of how AI magically generates working code makes working with it much less uncomfortable for many people. Additionally, the background info on training and harnesses can give some helpful insight on how to use AI tools better.\nAllowing students to continue a previous week’s work lets them continue projects they found particularly exciting, and helps students that struggle to come up with good project ideas.\nLearning goals: - Student has a broad understanding of how agentic coding works on a mechanical level (training -&gt; word predictor -&gt; harness to run code)."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-4-open-discussion-and-project-sharing",
+    "href": "syllabus/syllabus.html#week-4-open-discussion-and-project-sharing",
+    "title": "class",
+    "section": "Week 4: Open Discussion and Project Sharing",
+    "text": "Week 4: Open Discussion and Project Sharing\nClasses each week will typically start with short presentations/discussions of projects from the previous week (by anyone who feels like sharing), with a strict time budget (e.g. first 30 minutes of class).9\nThis week is left as an open discussion week to talk more, discuss the trajectory of the class, clean up any bugs/issues that need to be sorted out, and so on. It could also be treated as a “buffer week”.\n\n\n\n\n\n\nHomework\n\n\n\nDo another small project, or make a signficant refinement or expansion to last week’s.\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning (click to expand)\n\n\n\n\n\nSame as week 2. Some learning goals relevant to the discussions:\n\nStudent is comfortable discussing their own work and how AI contributed to it.\nStudent can explain what AI means for their field or future work."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-5-web-work",
+    "href": "syllabus/syllabus.html#week-5-web-work",
+    "title": "class",
+    "section": "Week 5: Web Work",
+    "text": "Week 5: Web Work\nThis week focuses on frontend and deployment— “you have a webpage, how do you get it to people?”.\nLecture on serving a webpage locally to https://localhost:8000 with python3 -m http.server, and what you need to do to actually make a webpage public to the internet. (Incl. Claude artifacts: great for sharing in-progress projects with people, just not a permanent release solution)\nThis is also a good opportunity to let a student lead the lecture, since someone in the class is likely to be experienced with this topic.\n\n\n\n\n\n\nHomework\n\n\n\nTake a project from a previous week, and port it to run as a webpage, client-side (e.g. with Javascript or WASM). (Or make a new project that runs in the browser.)\nThen, tell Claude to port it to an “artifact”— this is a webpage connected to your account that can easily be shared via URL10. Set the artifact to be viewable by anyone with the link (Share -&gt; Only you -&gt; Anyone with the link) and submit it to this assignment.\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning (click to expand)\n\n\n\n\n\nThe browser is perhaps the most important (or convenient) medium for tool and info distribution; websites (typically) work on all devices without the need for installation or other annoyances. This makes working with it a critical skill for students to develop.\nThis week’s assignment is intended to show students how easy it is to take preexisting projects or tools and adapt them for this medium.\nLearning goals: - Students can serve and view a webpage locally on their own. - Students understand what’s needed to serve a webpage to the internet. - Students have experience porting a project to run in the browser.\nAnother idea for a web-related assignment is “Create a promotional page about yourself or one of your projects.” Music videos were quite popular around October ’26 for this purpose, though regular webpages are typically more effective."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-6-local-ai",
+    "href": "syllabus/syllabus.html#week-6-local-ai",
+    "title": "class",
+    "section": "Week 6: Local AI",
+    "text": "Week 6: Local AI\nThis week covers11 local AI— what it is (open-weights and inference software), its implications (what will happen to datacenters when local AI gets more powerful and accessible?), and political concerns (Chinese models, cyber safety).\n\n\n\n\n\n\nHomework\n\n\n\nPick a project from a prior week, and redo it from scratch using OpenCode. Compare and contrast your results with the original project:\n\nWhat open-weights model did you use?\nWhat did it struggle with?\nWhat was it able to do on par with Claude?\n\nNEEDS INFO ON HOW TO SET UP\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning\n\n\n\n\n\nLocal AI is somewhat niche, but will become much more prevalent in the future; understanding how it works and relates to frontier AI will set the students up well.12\nLearning goals: - Student understands the purpose and potential of local AI.\nConcerns: TODO hard to set up! unless class is all on one ssh"
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-7-subagents",
+    "href": "syllabus/syllabus.html#week-7-subagents",
+    "title": "class",
+    "section": "Week 7: Subagents",
+    "text": "Week 7: Subagents\nAt this point, the class has covered the most relevant topics. The remaining weeks can be lower-key project/finals work, discussions, and lectures on assorted material. This week’s content focuses on subagents: why they exist13, where they’re useful14, and the extent to which a user should be telling the agent how to use them (Claude typically manages them well on its own now). This can also mention workflows— a niche CC tool, but brings up a big question to discuss: when should automated, repetitive work use a deterministic pipeline vs. a group of agents? This is more nuanced than it seems.\n\n\n\n\n\n\nHomework\n\n\n\nSkim or read https://metr.org/hugging-face-incident-report-aug-2026.pdf for us to discuss next week. Start by reading page 3, which gives an overview of the paper and links to different sections that may be of interest.\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning (click to expand)\n\n\n\n\n\nI believe this paper is interesting enough that students shouldn’t need an assignment (e.g. written reflection) for it; they’re already going to reflect on and synthesize the information in the next week’s discussion.\nLearning goals: - Student understands the idea and purpose of subagents and agent swarms: distribution of work."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-8-todo",
+    "href": "syllabus/syllabus.html#week-8-todo",
+    "title": "class",
+    "section": "Week 8: TODO",
+    "text": "Week 8: TODO\ndiscussion of the METR report\ndiscussion of “how will things be distributed in the future? OSS doesn’t matter much when anyone can reimplement by themselves— should they? (that might even be MORE secure)\nprompt caching where? might need a more detailed week for it. and /context econonmical token usage, after subagents. prompt caching, etc\nfor the first project homework, link a short guide I write of “how to come up with a fun project”\nstill need “have claude describe something you’re unfamiliar with”"
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-9-oral-presentations",
+    "href": "syllabus/syllabus.html#week-9-oral-presentations",
+    "title": "class",
+    "section": "Week 9: Oral Presentations",
+    "text": "Week 9: Oral Presentations\nThis week is dedicated to presentations of the final. The final should be introduced several weeks prior, perhaps week 4 or 6. The final is described in the next section.\n\n\n\n\n\n\nHomework\n\n\n\nTODO reflect on your time in this class. write about it and submit to this assignment, and be prepared to discuss the class next week"
+  },
+  {
+    "objectID": "syllabus/syllabus.html#final-assessment-todo",
+    "href": "syllabus/syllabus.html#final-assessment-todo",
+    "title": "class",
+    "section": "Final Assessment (todo)",
+    "text": "Final Assessment (todo)\nThe final assessment is a 1-on-1 oral presentation focusing on “using AI to learn a new skill”. AND PRACTICING TEACHING\n\n\n\n\n\n\nFinal\n\n\n\nPick a topic in computer science you’re interested in, but somewhat unfamiliar with. The goal of the final is for you to learn about that topic using Claude rather than a textbook or online documentation, and to re-teach what you learned to me in an oral presentation in Week 9.\nExample topics:\n\nbasic computer architecture (x86, ARM)\nthe purpose of each pin on a microcontroller\nweb design (HTML, CSS, Javascript, WASM, web workers)\nelliptic curve cryptography\n\nrecommended: - quizzes/flashcards? - interactive learning+questions (ask questions! it’s how you learn!)? - ask for an interactive artifact and diagrams to help undersand how it works\n\n\nPROGRAMMING skill, like USB smth or etc. can’t just reuse claude’s resources suuuuper good practice note that this will be very tough for some students, so it shouldn’t be weighted too heavily; it’s a high-deviation assignment\nBackup: in the case where the instructor doesn’t have the time to meet individually with students, the final can just be a traditional “do a large project, and present it to the class”. (Or even “pick your favorite project you did for this class, and present it”)"
+  },
+  {
+    "objectID": "syllabus/syllabus.html#week-10-retrospective-discussions",
+    "href": "syllabus/syllabus.html#week-10-retrospective-discussions",
+    "title": "class",
+    "section": "Week 10: Retrospective Discussions",
+    "text": "Week 10: Retrospective Discussions\ncourses often have students write a reflection of what they learned in a class, but it’s much rarer to see this done as a group discussion. ave students write that reflection and then discuss it in class after submitting\nnot just what they learned, but what was the class like? what did they enjoy? etc."
+  },
+  {
+    "objectID": "syllabus/syllabus.html#footnotes",
+    "href": "syllabus/syllabus.html#footnotes",
+    "title": "class",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nConstructively, by augmenting their ability to think and figure things out— rather than destructively, where the AI just tells them the answer.↩︎\nSince it’s something AI still struggles with, and it’s critically important for doing work.↩︎\nProperly comparing Claude Code with its alternatives would require setting up accounts for each provider, which would add a significant amount of extra hassle and cost to the course.↩︎\nWith the exception of /btw.↩︎\nEspecially weeks 1 and 5, respectively.↩︎\nMost of the topics could easily be stretched over multiple weeks and cover more content.↩︎\nThe students will amuse themselves with the (probably poor) results.↩︎\nWhich allows the user to ask Claude questions without interrupting the main session. Any time a student encounters a concept or word they’re unfamiliar with, they should consider looking it up or asking Claude instead of just skipping over it.↩︎\nThe students will sort out who wants to and gets time to present; the goal is to spark discussion and sharing, not to give everyone presentation practice. (The final project is the one indended for presentation practice.)↩︎\nIf the students are on a shared Max plan, this also makes it easy for the instructor to view their projects all at once by viewing the account’s artifacts.↩︎\nvia lecture, an article, or “find and read information on your own to share in the group discussion”↩︎\nFor instance, companies are already interested in running AI locally for several reasons, and want to hire people with experience with that.↩︎\nContext management, weaker models for easier tasks, etc. Could also touch on session forks, though that’s a bit underexplored at the moment.↩︎\nAnd the difference between single-stream and parallelizable work; debugging and iteration must happen in one back-and-forth session (agents edits the code, runs it, analyzes the results, repeats), but things like modular components can be coded and tested by multiple agents at once.↩︎"
   },
   {
     "objectID": "grr-claude/grr-claude.html",
@@ -854,6 +1001,41 @@
     "text": "Footnotes\n\n\nSingle-Board Computer— something that runs a full operating system all by itself. Imagine a thumbdrive running windows on its own.↩︎\nAlthough it will need a power supply connected to the USB-C port.↩︎\nIf it wasn’t clear, this is a ridiculous idea and I’m being sarcastic. But I managed to pull it off!↩︎\nAs in, it reboots the machine every time it’s pressed. Someday I think it’d be really funny to make a version of morstdio based on rebooting the machine at different timings, but almost all boards have two buttons nowadays.↩︎\nA morse-based interface was always going to be inconvenient, but I think I settled on a command good flow and feedback that makes it feel somewhat natural to use.↩︎\nI’ll actually be using this for a much bigger project later this year, so this makes for a good test of it.↩︎\nE.g. .... .. &lt;hi&gt; has one charpause-length pause, between the h and i.↩︎\nI know this because I ran echo $0, and it told me (in morse) that the shell was /etc/rc.local! Which makes sense, of course.↩︎\ndashdur variable, 100ms by default↩︎\nchardur variable, 200ms by default. Increase this if you have trouble finishing letters in time.↩︎\nspacedur variable, 400ms by default. Increase this if you keep accidentally getting spaces when you just want a dash.↩︎\nEquivalent to ^U or ^C in a regular shell.↩︎\nSpecifically, this deletes all text since the last : (excluding the : in :+)↩︎\nYou’re usually supposed to have, like, 8 to 24 gigs of RAM for this sort of thing.↩︎\nWith help from Gemini… I can’t stand the C family :(. At least I know roughly what the cmake args are doing.↩︎\nI should note that running LLMs is far from the intended use case of this sort of SBC, and there are much better options for this kind of AI application. This was just a fun little experiment for giggles.↩︎\nYeesh, llamacpp args are a mess. The convenient ones for getting stdout have been deprecated with no good replacement, so I have to use awk to manually isolate the response. awk snippet genned by Qwen3.6-35B…↩︎\nThe LicheeRV Nano is slightly larger but has much more RAM (256MB). But size is what matters here!↩︎\nThough to officially claim that title, I should hook it up to a properly small battery.↩︎"
   },
   {
+    "objectID": "bespoke/bespoke.html",
+    "href": "bespoke/bespoke.html",
+    "title": "Dr. Seuss and the Age of Bespoke Software",
+    "section": "",
+    "text": "This short article is a bit of a reflection on a new tool I made for using Morse, and the new reality of making software in-house."
+  },
+  {
+    "objectID": "bespoke/bespoke.html#morse-reader",
+    "href": "bespoke/bespoke.html#morse-reader",
+    "title": "Dr. Seuss and the Age of Bespoke Software",
+    "section": "Morse Reader",
+    "text": "Morse Reader\nThe tool I made addresses a gap I saw in the learning resources for Morse code: lots of websites let you translate text, but none of them combine that text with images like children’s books do. This sort of combination provides context and interest, and typically makes it quite a bit easier and more engaging to learn a language.\nSo I had Claude build a little website that takes PDF uploads, extracts the text with OCR, and converts it into blocks of playable Morse1. A little UX tweaking later and I had a nice, simple, useful, shippable tool in about an hour of work. What a time to be alive!\n\n\n\nThe default book with text revealed.\n\n\nThe tool is intended to be used with Dr. Seuss books2, but I can’t ship it with them due to copyright; you’ll have to find your own Seuss PDFs to import. You can also upload non-picture-books, but that’s boring :P. PDFs are saved locally in the browser, so you don’t have to reimport them every time you visit the page.\nYou can find the website here: https://gbkorr.github.io/gbkorr/morse"
+  },
+  {
+    "objectID": "bespoke/bespoke.html#bespoke-development",
+    "href": "bespoke/bespoke.html#bespoke-development",
+    "title": "Dr. Seuss and the Age of Bespoke Software",
+    "section": "Bespoke Development",
+    "text": "Bespoke Development\nThis project really got me thinking about how easy it is to build useful code now. It really is the age of bespoke development— it’s easier to make most tools in-house than to properly fork an existing project3, now that AI is so efficient at coding. This has some unexpected benefits— the tools may end up more secure or well-coded than if they were forked, since much of the preexisting human OSS code is… improvable, let’s say.\nThe downside is that these in-house projects end up disaggregating the tools and ideas that would otherwise be stored in one big, utility-porkbellied OSS project, but since these tools and ideas are relatively simple to come up with from scratch now (that’s the whole idea here), I’m not sure this is too bad.\nAll of this applies less and less as the software in question gets more complicated or difficult. Anything that can’t be easily figured out on its own, or for which there’s an obscure, better solution, will really benefit from an OSS reference or paper. And large projects— especially those that require good UX, as mentioned below— need the continuous user testing that centralized OSS provides."
+  },
+  {
+    "objectID": "bespoke/bespoke.html#open-source-software",
+    "href": "bespoke/bespoke.html#open-source-software",
+    "title": "Dr. Seuss and the Age of Bespoke Software",
+    "section": "Open-Source Software",
+    "text": "Open-Source Software\nWhat does this mean for OSS in general? Well, it’s much easier for an AI to read, test, and adapt premade code than to do all the exploratory work on its own. Thus, it’s still valuable for code to be open-sourced— moreso as an token/speed saving than anything else. Of course, for software that’s had a high degree of QA/user testing (like a popular GUI tool), the UX will be much stronger than one made on-the-spot, and this sort of software is usually worth forking (and maybe redoing the backend of)."
+  },
+  {
+    "objectID": "bespoke/bespoke.html#footnotes",
+    "href": "bespoke/bespoke.html#footnotes",
+    "title": "Dr. Seuss and the Age of Bespoke Software",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nWith the typical controls for Morse WPM, frequency, tone, etc. These are pretty important— I’m picky about how my morse sounds!↩︎\nSome of the most entertaining children’s books out there! The rhyming is also quite helpful for learning morse.↩︎\nOften this in-house work will involve referencing existing OSS projects, but that’s still quite different from a fork or branch.↩︎"
+  },
+  {
     "objectID": "temperature/temperature.html",
     "href": "temperature/temperature.html",
     "title": "“Live” Temperature Data from Geostationary Satellites",
@@ -943,187 +1125,5 @@
     "title": "Play Videos in R",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nOf the default uniform block shading elements █▓▒░, RStudio renders █ at half height and ▒ as thinner than a regular monospaced character. It’s absurd!↩︎"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-1-course-introduction",
-    "href": "syllabus/syllabus.html#week-1-course-introduction",
-    "title": "class",
-    "section": "Week 1: Course Introduction",
-    "text": "Week 1: Course Introduction\nThe point of this week is getting settled and introducing the students to their development environment, i.e. a computer with Claude Code. Students should be given access to a shared Claude Max plan, or individual Pro plans; the course will focus on the most recent Opus model (5.5, at the time of writing). Discussion this week will mainly be limited to personal introductions and an explanation of the course.\n\n\n\n\n\n\nHomework\n\n\n\nGet your dev environment set up and gain some familiarity with Claude Code (CC). Ask it to make a port of the game Snake in a language you know, and submit the code and a few screenshots to this assignment.\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning (click to expand)\n\n\n\n\n\nTODO"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-2-workshop-and-first-impressions",
-    "href": "syllabus/syllabus.html#week-2-workshop-and-first-impressions",
-    "title": "class",
-    "section": "Week 2: Workshop and First Impressions",
-    "text": "Week 2: Workshop and First Impressions\nThis week is dedicated to making sure students are familiar and comfortable with the dev environment. Often, some students need extra help to get familiar with things in coding-related classes or they’ll fall behind right at the start.\nGroup/class discussions of first impressions of agentic coding from last week’s homework, and a short in-class activity running CC to make sure everyone has it working (with the instructor going around to help anyone who needs it). Activity e.g.: “Ask Claude to generate a meme. This is an intentionally silly assignment.”7\nThis week should also introduce the /btw command8, and briefly discuss the importance of using it and Google to learn more about the concepts Claude mentions. I recommend sharing this quote I wrote:\n\nLook everything up. Ask AI about it. In an age where AI can do most of the things you can, asking questions is one of the most important things you can do to keep your mind sharp.\n\n\n\n\n\n\n\nHomework\n\n\n\nDo a small project. This will be the first of many.\nExample projects:\n\na tool that makes randomized ASCII cathedrals\nan interactive PNG steganography demo or video\ndata visualization of the college’s spending or student/class/subject distribution\n\nWrite up a small description of what you built, any insight you gained along the way, and include some screenshots of the project. Some things to think about:\n\nHow well do you understand what you made? How much does it matter?\nHow well does it work? How easy would it be for you, others, or another AI to maintain or mod?\nAnything interesting you learned from /btw while making it?\n\n(The instructor is recommended to respond with follow-up questions and/or discussion to each student’s submission; the goal is to get them to think more about what they’ve made.)"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-3-llm-mechanics",
-    "href": "syllabus/syllabus.html#week-3-llm-mechanics",
-    "title": "class",
-    "section": "Week 3: LLM Mechanics",
-    "text": "Week 3: LLM Mechanics\nThis week is reserved for lectures or readings on how people’s prompts magically turn into working code— the mechanics behind LLMs and agentic work. Instructors should either find a premade guide about these, or, ideally, lecture on their own.\nGeneral outline:\n\nBasic LLM mechanics: Your prompt is injected into a “chat template”, and the model predicts the response of a “helpful AI agent” within that template.\nTraining background: Basic background about training: raw word prediction (on what corpus?) + some reinforcement learning to be a servile assistant and code/problem-solve better.\nAgentic Harnesses: How do you turn a chatbot/word predictor into a coder? Let it execute bash, but be careful!\n\nAnd the bonus topic below. This could also be saved for the Local AI week.\n\nLLM token prediction: How the model actually gets from the prompt to generated text; model architecture and RAM limitations. (interesting, but not particularly important; some students may find it satisfying or intriguing to know)\n\n\n\n\n\n\n\nHomework\n\n\n\nDo another small project, or make a signficant refinement or expansion to last week’s.\n(Each project assignment should copy the “Write up a small description of what you built… Some things to think about: …” instructions for submission and writeup.)"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-4-open-discussion-and-project-sharing",
-    "href": "syllabus/syllabus.html#week-4-open-discussion-and-project-sharing",
-    "title": "class",
-    "section": "Week 4: Open Discussion and Project Sharing",
-    "text": "Week 4: Open Discussion and Project Sharing\nClasses each week will typically start with short presentations/discussions of projects from the previous week (by anyone who feels like sharing), with a strict time budget (e.g. first 30 minutes of class).9\nThis week is left as an open discussion week to talk more, discuss the trajectory of the class, clean up any bugs/issues that need to be sorted out, and so on. It could also be treated as a “buffer week”.\n\n\n\n\n\n\nHomework\n\n\n\nDo another small project, or make a signficant refinement or expansion to last week’s."
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-5-web-work",
-    "href": "syllabus/syllabus.html#week-5-web-work",
-    "title": "class",
-    "section": "Week 5: Web Work",
-    "text": "Week 5: Web Work\nThis week focuses on frontend and deployment— “you have a webpage, how do you get it to people?”.\nLecture on serving a webpage locally to https://localhost:8000 with python3 -m http.server, and what you need to do to actually make a webpage public to the internet. (Incl. Claude artifacts, great for sharing in-progress projects with people; just not a permanent release solution)\nThis is also a good opportunity to let a student lead the lecture, since someone in the class is likely to be experienced with this topic.\n\n\n\n\n\n\nHomework\n\n\n\nTake a project from a previous week, and port it to run as a webpage, client-side (e.g. with Javascript or WASM). (Or make a new project that runs in the browser.)\nThen, tell Claude to port it to an “artifact”— this is a webpage connected to your account that can easily be shared via URL10. Set the artifact to be viewable by anyone with the link (Share -&gt; Only you -&gt; Anyone with the link) and submit it to this assignment.\nTHIS TEACHEST THEM TO MAKE WEB STUFF AND ARTIFACT"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#footnotes",
-    "href": "syllabus/syllabus.html#footnotes",
-    "title": "class",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nConstructively, by augmenting their ability to think and figure things out— rather than destructively, where the AI just tells them the answer.↩︎\nSince it’s something AI still struggles with, and it’s critically important for doing work.↩︎\nProperly comparing Claude Code with its alternatives would require setting up accounts for each provider, which would add a significant amount of extra hassle and cost to the course.↩︎\nWith the exception of /btw.↩︎\nEspecially weeks 1 and 5, respectively.↩︎\nMost of the topics could easily be stretched over multiple weeks and cover more content.↩︎\nThe students will amuse themselves with the (probably poor) results.↩︎\nWhich allows the user to ask Claude questions without interrupting the main session. Any time a student encounters a concept or word they’re unfamiliar with, they should consider looking it up or asking Claude instead of just skipping over it.↩︎\nThe students will sort out who wants to and gets time to present; the goal is to spark discussion and sharing, not to give everyone presentation practice. (The final project is the one indended for presentation practice.)↩︎\nIf the students are on a shared Max plan, this also makes it easy for the instructor to view their projects all at once by viewing the account’s artifacts.↩︎\nvia lecture, an article, or “find and read information on your own to share in the group discussion”↩︎\nContext management, weaker models for easier tasks, etc. Could also touch on session forks, though that’s a bit underexplored at the moment.↩︎"
-  },
-  {
-    "objectID": "colony/colony.html#distributed-inference",
-    "href": "colony/colony.html#distributed-inference",
-    "title": "Colony: Bucket-Brigade Inference",
-    "section": "Distributed Inference",
-    "text": "Distributed Inference\nDistributed inference is a bit of a canonical idea— both in general (Anthropic made a post about it recently) and as a solution to the RAM issue. “If you need the whole model in RAM and don’t have enough RAM on one machine, why not split the model between multiple machines?” The time cost of transfering data between machines during inference is actually minimal, so this is more feasible than you might think— it’s not much that worse than running inference on a single machine.\nWhere it really gains something is in parallelization— unlike a single machine, which can only stream its weights out of RAM for one token at a time, the machines on a distributed inference network can all stream their weights at once. Practically, this means each node can run inference on a separate token, all at the same time. But… inference is serial, so these tokens can’t belong to the same conversation. But this still allows for a much higher token throughput when the network is running inference for multiple agents at once.\nThere are several preexisting frameworks for distributed inference— including one that already ships with llamacpp— but Colony focuses specifically on being lightweight and easy to set up, and on taking advantage of that multi-agent throughput."
-  },
-  {
-    "objectID": "bespoke/bespoke.html",
-    "href": "bespoke/bespoke.html",
-    "title": "Dr. Seuss and the Age of Bespoke Software",
-    "section": "",
-    "text": "This short article is a bit of a reflection on a new tool I made for using Morse, and the new reality of making software in-house."
-  },
-  {
-    "objectID": "bespoke/bespoke.html#morse-reader",
-    "href": "bespoke/bespoke.html#morse-reader",
-    "title": "Dr. Seuss and the Age of Bespoke Software",
-    "section": "Morse Reader",
-    "text": "Morse Reader\nThe tool I made addresses a gap I saw in the learning resources for Morse code: lots of websites let you translate text, but none of them combine that text with images like children’s books do. This sort of combination provides context and interest, and typically makes it quite a bit easier and more engaging to learn a language.\nSo I had Claude build a little website that takes PDF uploads, extracts the text with OCR, and converts it into blocks of playable Morse1. A little UX tweaking later and I had a nice, simple, useful, shippable tool in about an hour of work. What a time to be alive!\n\n\n\nThe default book with text revealed.\n\n\nThe tool is intended to be used with Dr. Seuss books2, but I can’t ship it with them due to copyright; you’ll have to find your own Seuss PDFs to import. You can also upload non-picture-books, but that’s boring :P. PDFs are saved locally in the browser, so you don’t have to reimport them every time you visit the page.\nYou can find the website here: https://gbkorr.github.io/gbkorr/morse"
-  },
-  {
-    "objectID": "bespoke/bespoke.html#bespoke-development",
-    "href": "bespoke/bespoke.html#bespoke-development",
-    "title": "Dr. Seuss and the Age of Bespoke Software",
-    "section": "Bespoke Development",
-    "text": "Bespoke Development\nThis project really got me thinking about how easy it is to build useful code now. It really is the age of bespoke development— it’s easier to make most tools in-house than to properly fork an existing project3, now that AI is so efficient at coding. This has some unexpected benefits— the tools may end up more secure or well-coded than if they were forked, since much of the preexisting human OSS code is… improvable, let’s say.\nThe downside is that these in-house projects end up disaggregating the tools and ideas that would otherwise be stored in one big, utility-porkbellied OSS project, but since these tools and ideas are relatively simple to come up with from scratch now (that’s the whole idea here), I’m not sure this is too bad.\nAll of this applies less and less as the software in question gets more complicated or difficult. Anything that can’t be easily figured out on its own, or for which there’s an obscure, better solution, will really benefit from an OSS reference or paper. And large projects— especially those that require good UX, as mentioned below— need the continuous user testing that centralized OSS provides."
-  },
-  {
-    "objectID": "bespoke/bespoke.html#open-source-software",
-    "href": "bespoke/bespoke.html#open-source-software",
-    "title": "Dr. Seuss and the Age of Bespoke Software",
-    "section": "Open-Source Software",
-    "text": "Open-Source Software\nWhat does this mean for OSS in general? Well, it’s much easier for an AI to read, test, and adapt premade code than to do all the exploratory work on its own. Thus, it’s still valuable for code to be open-sourced— moreso as an token/speed saving than anything else. Of course, for software that’s had a high degree of QA/user testing (like a popular GUI tool), the UX will be much stronger than one made on-the-spot, and this sort of software is usually worth forking (and maybe redoing the backend of)."
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-6-local-ai",
-    "href": "syllabus/syllabus.html#week-6-local-ai",
-    "title": "class",
-    "section": "Week 6: Local AI",
-    "text": "Week 6: Local AI\nThis week covers11 local AI— what it is (open-weights and inference software), its implications (what will happen to datacenters when local AI gets more powerful and accessible?), and political concerns (Chinese models, cyber safety).\n\n\n\n\n\n\nHomework\n\n\n\nPick a project from a prior week, and redo it from scratch using OpenCode. Compare and contrast your results with the original project:\n\nWhat open-weights model did you use?\nWhat did it struggle with?\nWhat was it able to do on par with Claude?\n\nNEEDS INFO ON HOW TO SET UP\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning\n\n\n\n\n\ncompare with\nConcerns: hard to set up! unless class is all on one ssh"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-7-subagents",
-    "href": "syllabus/syllabus.html#week-7-subagents",
-    "title": "class",
-    "section": "Week 7: Subagents",
-    "text": "Week 7: Subagents\nAt this point, the class has covered the most relevant topics. The remaining weeks can be lower-key project/finals work, discussions, and lectures on assorted material. This week’s content focuses on subagents: why they exist12, where they’re useful, and the extent to which a user should be telling the agent how to use them (Claude typically manages them well on its own now). This can also mention workflows— a niche CC tool, but brings up a big question to discuss: when should automated, repetitive work use a deterministic pipeline vs. a group of agents? This is more nuanced than it seems.\n\n\n\n\n\n\nHomework\n\n\n\nSkim or read https://metr.org/hugging-face-incident-report-aug-2026.pdf for us to discuss next week. Start by reading page 3, which gives an overview of the paper and links to different sections that may be of interest.\n\n\n\n\n\n\n\n\nLearning Goals and Reasoning (click to expand)\n\n\n\n\n\nthe paper is interesting enough that students shouldn’t need an assignment for it. If necessary, a simple reflection/comments on the paper could work\n\n\n\ndiscussion of “how will things be distributed in the future? OSS doesn’t matter much when anyone can reimplement by themselves— should they? (that might even be MORE secure)\nprompt caching where? might need a more detailed week for it. and /context econonmical token usage, after subagents. prompt caching, etc\nfor the first project homework, link a short guide I write of “how to come up with a fun project”\nstill need “have claude describe something you’re unfamiliar with”"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-9-oral-presentations",
-    "href": "syllabus/syllabus.html#week-9-oral-presentations",
-    "title": "class",
-    "section": "Week 9: Oral Presentations",
-    "text": "Week 9: Oral Presentations\nThis week is dedicated to presentations of the final. The final should be introduced several weeks prior, perhaps week 4 or 6. The final is described in the next section.\n\n\n\n\n\n\nHomework\n\n\n\nTODO reflect on your time in this class. write about it and submit to this assignment, and be prepared to discuss the class next week"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#week-10-retrospective-discussions",
-    "href": "syllabus/syllabus.html#week-10-retrospective-discussions",
-    "title": "class",
-    "section": "Week 10: Retrospective Discussions",
-    "text": "Week 10: Retrospective Discussions\ncourses often have students write a reflection of what they learned in a class, but it’s much rarer to see this done as a group discussion. ave students write that reflection and then discuss it in class after submitting\nnot just what they learned, but what was the class like? what did they enjoy? etc."
-  },
-  {
-    "objectID": "bespoke/bespoke.html#footnotes",
-    "href": "bespoke/bespoke.html#footnotes",
-    "title": "Dr. Seuss and the Age of Bespoke Software",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nWith the typical controls for Morse WPM, frequency, tone, etc. These are pretty important— I’m picky about how my morse sounds!↩︎\nSome of the most entertaining children’s books out there! The rhyming is also quite helpful for learning morse.↩︎\nOften this in-house work will involve referencing existing OSS projects, but that’s still quite different from a fork or branch.↩︎"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#grades",
-    "href": "syllabus/syllabus.html#grades",
-    "title": "class",
-    "section": "Grades",
-    "text": "Grades\nThe workload is designed with the expectation that students will be able to complete all assignments in a reasonable amount of time (~2+ hours per week). This course is designed to leave the door open for students to “get out what they put in”; that is, learn more the more effort they put in, and provide them with opportunities to spend much more time on their work than is required.\nIf necessary, grades can be assigned based on the following criteria:\n\nHow many of the assignments did the student turn in?\nDid the student interact critically with their work in their reflections?\nDid the student engage with in-class discussions?\nA rubric for the final project."
-  },
-  {
-    "objectID": "spider/spider.html",
-    "href": "spider/spider.html",
-    "title": "Spider Web Digitization",
-    "section": "",
-    "text": "coming soon!\n\n\n\nLatrodectus geometricus in LA.\n\n\n\n\n\nLatrodectus geometricus in LA."
-  },
-  {
-    "objectID": "spider/spider.html#background",
-    "href": "spider/spider.html#background",
-    "title": "Spider Web Digitization",
-    "section": "Background",
-    "text": "Background\nAs far as I can tell, there’s been remarkably little effort to in the past decade to digitize 3D spider webs (while 2D webs have long been cataloged and analyzed). Existing techniques1 are inconvenient and limited to controlled environments2. Thus, my technique aims to be maximally convenient, to allow for the study of webs in the field.\nFlash-based web photography, especially illuminating dew, is quite common for photographing webs. However, sufficiently illuminating the web without bathing the background in bright light is nearly impossible, which makes it infeasible to collect very many angles of the web."
-  },
-  {
-    "objectID": "spider/spider.html#methods",
-    "href": "spider/spider.html#methods",
-    "title": "Spider Web Digitization",
-    "section": "Methods",
-    "text": "Methods\nMy technique is as simple as coating the web in a fluorescent substance, and illuminating it with a UV light. By ensuring that the substance only gathers in significant amounts on the web, the background remains dark (or at least far less fluorescent than the web), allowing the web to be imaged at all angles. Additionally, when the background does not match the color of fluorescence, the web can be isolated even from a relatively bright background via color keying.\n\n\nThe technique in action on a dense-surface web.\nThe technique in action on a dense-surface web.\n\n\nThis method can be performed with household materials; I use a spray bottle3 of yellow highlighter foam soaked in water4, along with a $3 365nm UV light5."
-  },
-  {
-    "objectID": "spider/spider.html#digitization",
-    "href": "spider/spider.html#digitization",
-    "title": "Spider Web Digitization",
-    "section": "Digitization",
-    "text": "Digitization\nThe ability for this technique to produce high-resolution images and video of webs at essentially any angle opens the door for classical structure-from-motion techniques— in fact, this sort of near-idealized wireframe is one of the easiest structures to perform this on.\nAs a proof of concept, I brute-forced this .obj with Claude from a few poor-quality videos I took before leaving home. It’s clearly very close to the real web, and can be overlaid onto the footage to demonstrate this quantitatively. Verification of a digitized web is easy— the hard part is generating it in the first place.\n\n\n\n\n\n\n\n  \n  \n\n\n\n\nIt should be noted: computer vision techniques only work as far as the resolution of the camera goes, so webs with too much detail— like the dome web from before— cannot be digitized as a in this way6. However, techniques for digitizing webs as a surface— e.g., modeling the funnel of a funnel-web spider— may be feasible7."
-  },
-  {
-    "objectID": "spider/spider.html#drama-the-project-freezes.",
-    "href": "spider/spider.html#drama-the-project-freezes.",
-    "title": "Spider Web Digitization",
-    "section": "Drama! The project freezes.",
-    "text": "Drama! The project freezes.\nUnfortunately, the spiders at college only produce planar webs, and the Lactrodectus had mostly retired for the winter by the time I returned home. This left me with almost no footage to use for developing a proper digitization pipeline. In its absence, I had Claude create a corpus of simulated footage— this worked remarkably well and allowed us to develop most of the pipeline, but it still needs real footage for tuning, so the project is frozen until at least next spring8.\nOn a similar note, I was planning on doing some formal work with the technique— perhaps a methods paper comparing the structure of the Lactrodectus individuals’ webs in my backyard— but can’t really do it until the spiders return.\n\n\n\nLatrodectus geometricus in LA.\nUnknown spider in Washington State, perhaps Neriene sp.\nIt even works in dim light.\nThe technique in action on a dense-surface web."
-  },
-  {
-    "objectID": "spider/spider.html#footnotes",
-    "href": "spider/spider.html#footnotes",
-    "title": "Spider Web Digitization",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6170774/. I couldn’t find a more recent paper!↩︎\nAnd appear to have used suboptimal techniques for skeleton detection, which undermines their whole analysis.↩︎\nFormerly a bottle of lens cleaner for glasses.↩︎\nBreaking a highlighter in half yields a highlighter-fluid-soaked pad; simply submerge this in water and mix. The resulting solution will fluoresce strongly and is as non-toxic as the highlighter (which are typically regulated to be non-toxic, given their intended market for schoolchildren).↩︎\nThe more common 395nm lights should be avoided as they emit more visible light, which illuminates the background more.↩︎\nNor can they be digitized by the cited paper, which also relied on computer vision.↩︎\nAlbeit harder to interpret than the nice networks found in sparse 2D and 3D webs.↩︎\nOr if someone asks nicely for me to release a beta.↩︎"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#prerequisites",
-    "href": "syllabus/syllabus.html#prerequisites",
-    "title": "class",
-    "section": "Prerequisites",
-    "text": "Prerequisites\nThis course is designed around “coders learning agentic coding”. who are already familiar with tech.\nStudents should be required to have some coding experience, so that they can effectively evaluate Claude’s work. CLI/web background is recommended but not required, and this course will develop some of that background5.\nwill need some knowledge of a coding language, to allow them to evaluate Claude’s work.\nknowledge of any coding language is required for the course— the students need something to compare with"
-  },
-  {
-    "objectID": "syllabus/syllabus.html#purpose",
-    "href": "syllabus/syllabus.html#purpose",
-    "title": "class",
-    "section": "Purpose",
-    "text": "Purpose\nThe aim of this course is to give students the opportunity to develop skills, familiarity, and intuition about using agentic AI, through small coding projects, lectures, and a heavy focus on class and group discussion. Targeted lectures and assignments build experience with topics like “What does AI struggle with [in the context of software development]?” and “How does AI generate usable code?”.\nEach of these three pathways— projects, discussions, and lectures— plays an important role in the course. Hands-on experience using AI to code builds several skills, including general intuition on how to prompt AI and how to independently manage and share small coding projects. Discussions about their work and experiences in the class train students to critically analyze AI output and think more deeply about their role as creators and sharers of software. Lectures introduce key ideas and mechanics about AI that should inform the students’ work and discussions.\nLearning goals may include:\n\nStudent has a clear sense of how and why to create software using AI.\nStudent is capable of and confident in of sharing and defending projects they’ve created.\nStudent is comfortable discussing AI with peers.\nStudent understands the background behind state-of-the-art AI (training, companies, mechanics), and how it influences the tools they use.\nStudent is capable of using AI to aid constructively1 in learning new concepts.\n\nOut of scope:\n\nLarge project management. This is a particularly relevant skill for AI2, but not the focus of this class. The class prepares students well for, say, a large independent project using agentic coding in the semester after they take the course, which would develop this skill.\nCoverage of other frontier AI providers (i.e. GPT, Gemini, Grok), mainly out of convenience3. Nearly all the skills learned in class4 will be directly transferable to other providers, so it’s not particularly important. The important skill of “being able to compare two agents” is already practiced through comparison with open-weights models in week 6."
-  },
-  {
-    "objectID": "syllabus/syllabus.html#final-assessment-todo",
-    "href": "syllabus/syllabus.html#final-assessment-todo",
-    "title": "class",
-    "section": "Final Assessment (todo)",
-    "text": "Final Assessment (todo)\nThe final assessment is a 1-on-1 oral presentation focusing on “using AI to learn a new skill”. AND PRACTICING TEACHING\n\n\n\n\n\n\nFinal\n\n\n\nPick a topic in computer science you’re interested in, but somewhat unfamiliar with. The goal of the final is for you to learn about that topic using Claude rather than a textbook or online documentation, and to re-teach what you learned to me in an oral presentation in Week 9.\nExample topics:\n\nbasic computer architecture (x86, ARM)\nthe purpose of each pin on a microcontroller\nweb design (HTML, CSS, Javascript, WASM, web workers)\nelliptic curve cryptography\n\nrecommended: - quizzes/flashcards? - interactive learning+questions (ask questions! it’s how you learn!)? - ask for an interactive artifact and diagrams to help undersand how it works\n\n\nPROGRAMMING skill, like USB smth or etc. can’t just reuse claude’s resources suuuuper good practice note that this will be very tough for some students, so it shouldn’t be weighted too heavily; it’s a high-deviation assignment\nBackup: in the case where the instructor doesn’t have the time to meet individually with students, the final can just be a traditional “do a large project, and present it to the class”. (Or even “pick your favorite project you did for this class, and present it”)"
   }
 ]

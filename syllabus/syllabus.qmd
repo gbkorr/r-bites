@@ -15,9 +15,6 @@ And so this course plan was born— to give myself and others a framework for te
 
 This article and plan was written entirely without the use of AI. A hybrid approach, like having an AI peer-review the course plan, would likely improve it— but as my first time designing and teaching such a course, I want to figure things out myself.
 
-
-WRITE A REASONING SECTION FOR CONTENT AND HW EACH WEEK
-
 ### Contents
 [Purpose, Goals, and Learning Outcomes](#purpose) <br>
 [Grades and Prerequisites](#grades) <br>
@@ -58,7 +55,7 @@ If necessary, grades can be assigned based on the following criteria:
 - Did the student engage with in-class discussions?
 - A rubric for the final project.
 
-## Prerequisites
+## Prerequisites TODO
 This course is designed around "coders learning agentic coding".  who are already familiar with tech. 
 
 Students should be required to have some coding experience, so that they can effectively evaluate Claude's work. CLI/web background is recommended but not required, and this course will develop some of that background[^weks].
@@ -92,7 +89,10 @@ Get your dev environment set up and gain some familiarity with Claude Code (CC).
 :::
 
 :::{.callout-tip title="Learning Goals and Reasoning (click to expand)" collapse=true}
-TODO
+A week uses a simple assignment to get the students comfortable with the dev environment and submission process.
+
+Learning goals:
+- Student can use Claude Code to create and test functioning code.  
 :::
 
 ## Week 2: Workshop and First Impressions
@@ -126,6 +126,14 @@ Write up a small description of what you built, any insight you gained along the
 (The instructor is recommended to respond with follow-up questions and/or discussion to each student's submission; the goal is to get them to think more about what they've made.)
 :::
 
+:::{.callout-tip title="Learning Goals and Reasoning (click to expand)" collapse=true}
+Small projects like these build the students' ability to scope and complete small projects quickly. The submission writeups encourage students to take a closer look at their relationship with what they created, as well as analyzing its quality.
+
+Learning goals:
+- Student can come up with and deliver a small project in a short amount of time.
+- Student thinks critically about the output of an agent.
+:::
+
 ## Week 3: LLM Mechanics
 This week is reserved for lectures or readings on how people's prompts magically turn into working code— the mechanics behind LLMs and agentic work. Instructors should either find a premade guide about these, or, ideally, lecture on their own.
 
@@ -140,9 +148,18 @@ And the bonus topic below. This could also be saved for the Local AI week.
 - **LLM token prediction**: How the model actually gets from the prompt to generated text; model architecture and RAM limitations. (interesting, but not particularly important; some students may find it satisfying or intriguing to know)
 
 :::{.callout-note title="Homework"}
-Do another small project, or make a signficant refinement or expansion to last week's.
+Do another small project, or make a significant refinement or expansion to last week's.
 
 (Each project assignment should copy the "Write up a small description of what you built... Some things to think about: ..." instructions for submission and writeup.)
+:::
+
+:::{.callout-tip title="Learning Goals and Reasoning (click to expand)" collapse=true}
+Having an understanding (even a shallow one) of how AI magically generates working code makes working with it much less uncomfortable for many people. Additionally, the background info on training and harnesses can give some helpful insight on how to use AI tools better.
+
+Allowing students to continue a previous week's work lets them continue projects they found particularly exciting, and helps students that struggle to come up with good project ideas.
+
+Learning goals:
+- Student has a broad understanding of how agentic coding works on a mechanical level (training -> word predictor -> harness to run code).
 :::
 
 ## Week 4: Open Discussion and Project Sharing
@@ -156,23 +173,39 @@ This week is left as an open discussion week to talk more, discuss the trajector
 Do another small project, or make a signficant refinement or expansion to last week's.
 :::
 
+:::{.callout-tip title="Learning Goals and Reasoning (click to expand)" collapse=true}
+Same as week 2. Some learning goals relevant to the discussions:
+
+- Student is comfortable discussing their own work and how AI contributed to it.
+- Student can explain what AI means for their field or future work.
+:::
+
 ## Week 5: Web Work
 This week focuses on frontend and deployment— "you have a webpage, how do you get it to people?".
 
-Lecture on serving a webpage locally to `https://localhost:8000` with `python3 -m http.server`, and what you need to do to actually make a webpage public to the internet. (Incl. Claude artifacts, great for sharing in-progress projects with people; just not a permanent release solution)
+Lecture on serving a webpage locally to `https://localhost:8000` with `python3 -m http.server`, and what you need to do to actually make a webpage public to the internet. (Incl. Claude artifacts: great for sharing in-progress projects with people, just not a permanent release solution)
 
 This is also a good opportunity to let a student lead the lecture, since someone in the class is likely to be experienced with this topic.
 
 :::{.callout-note title="Homework"}
 Take a project from a previous week, and port it to run as a webpage, client-side (e.g. with Javascript or WASM). (Or make a new project that runs in the browser.)
 
-
 Then, tell Claude to port it to an "artifact"— this is a webpage connected to your account that can easily be shared via URL[^art]. Set the artifact to be viewable by anyone with the link (`Share` -> `Only you` -> `Anyone with the link`) and submit it to this assignment.
 
 [^art]: If the students are on a shared Max plan, this also makes it easy for the instructor to view their projects all at once by viewing the account's artifacts.
+:::
 
+:::{.callout-tip title="Learning Goals and Reasoning (click to expand)" collapse=true}
+The browser is perhaps the most important (or convenient) medium for tool and info distribution; websites (typically) work on all devices without the need for installation or other annoyances. This makes working with it a critical skill for students to develop.
 
-THIS TEACHEST THEM TO MAKE WEB STUFF AND ARTIFACT
+This week's assignment is intended to show students how easy it is to take preexisting projects or tools and adapt them for this medium.
+
+Learning goals:
+- Students can serve and view a webpage locally *on their own*.
+- Students understand what's needed to serve a webpage to the internet.
+- Students have experience porting a project to run in the browser.
+
+Another idea for a web-related assignment is "Create a promotional page about yourself or one of your projects." Music videos were quite popular around October '26 for this purpose, though regular webpages are typically more effective.
 :::
 
 ## Week 6: Local AI
@@ -193,29 +226,40 @@ NEEDS INFO ON HOW TO SET UP
 
 
 :::{.callout-tip title="Learning Goals and Reasoning" collapse=true}
+Local AI is somewhat niche, but will become much more prevalent in the future; understanding how it works and relates to frontier AI will set the students up well.[^well]
 
-compare with 
+[^well]: For instance, companies are already interested in running AI locally for several reasons, and want to hire people with experience with that.
 
+Learning goals:
+- Student understands the purpose and potential of local AI.
 
-Concerns: 
+Concerns:  TODO
 hard to set up! unless class is all on one ssh
 
 :::
 
 
 ## Week 7: Subagents
-At this point, the class has covered the most relevant topics. The remaining weeks can be lower-key project/finals work, discussions, and lectures on assorted material. This week's content focuses on subagents: why they exist[^ex], where they're useful, and the extent to which a user should be telling the agent how to use them (Claude typically manages them well on its own now). This can also mention workflows— a niche CC tool, but brings up a big question to discuss: when should automated, *repetitive* work use a deterministic pipeline vs. a group of agents? This is more nuanced than it seems.
+At this point, the class has covered the most relevant topics. The remaining weeks can be lower-key project/finals work, discussions, and lectures on assorted material. This week's content focuses on subagents: why they exist[^ex], where they're useful[^ex2], and the extent to which a user should be telling the agent how to use them (Claude typically manages them well on its own now). This can also mention workflows— a niche CC tool, but brings up a big question to discuss: when should automated, *repetitive* work use a deterministic pipeline vs. a group of agents? This is more nuanced than it seems.
 
 [^ex]: Context management, weaker models for easier tasks, etc. Could also touch on session forks, though that's a bit underexplored at the moment.
+
+[^ex2]: And the difference between single-stream and parallelizable work; debugging and iteration must happen in one back-and-forth session (agents edits the code, runs it, analyzes the results, repeats), but things like modular components can be coded and tested by multiple agents at once.
 
 :::{.callout-note title="Homework"}
 Skim or read [https://metr.org/hugging-face-incident-report-aug-2026.pdf](https://metr.org/hugging-face-incident-report-aug-2026.pdf) for us to discuss next week. Start by reading page 3, which gives an overview of the paper and links to different sections that may be of interest.
 :::
 
 :::{.callout-tip title="Learning Goals and Reasoning (click to expand)" collapse=true}
-the paper is interesting enough that students shouldn't need an assignment for it. If necessary, a simple reflection/comments on the paper could work
+I believe this paper is interesting enough that students shouldn't need an assignment (e.g. written reflection) for it; they're already going to reflect on and synthesize the information in the next week's discussion.
+
+Learning goals:
+- Student understands the idea and purpose of subagents and agent swarms: distribution of work.
 :::
 
+
+## Week 8: TODO
+discussion of the METR report
 
 
 discussion of "how will things be distributed in the future? OSS doesn't matter much when anyone can reimplement by themselves— should they? (that might even be MORE secure)
@@ -226,6 +270,7 @@ econonmical token usage, after subagents. prompt caching, etc
 for the first project homework, link a short guide I write of "how to come up with a fun project"
 
 still need "have claude describe something you're unfamiliar with"
+
 
 ## Week 9: Oral Presentations
 This week is dedicated to presentations of the final. The final should be introduced several weeks prior, perhaps week 4 or 6. The final is described in the next section.

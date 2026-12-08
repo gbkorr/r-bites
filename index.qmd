@@ -24,6 +24,8 @@ A **course plan** for teaching agentic coding. [link](syllabus/syllabus.qmd)
 
 <br clear="left">
 
+*December*
+
 <img class='thumbnail' src=images/spider.jpg>
 
 A new technique for **illuminating spiderwebs**, and discussion of their digitization. [link](spider/spider.qmd)
