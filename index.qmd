@@ -12,9 +12,41 @@ This is where I upload articles on small projects I've done. At first it was jus
 
 See my [Github](https://github.com/gbkorr) for more projects.
 
-> Note: All writing is my own— I never use AI to help with my writing. Projects marked with * are vibe-coded; the rest are all coded by hand. Both are important skills!
+> Note: All writing is my own— I never use AI to help with my writing. Projects marked with * are vibe-coded; the rest were coded by hand.
 
-#### *Recent Articles*:
+#### *Featured Articles*:
+
+<img class='thumbnail' src=images/linux.jpeg>
+
+A full guide on **using a phone as a Linux laptop**. [link](linux-phone/linux-phone.qmd)
+
+<br clear="left">
+
+<img class='thumbnail' src=images/ggufr.png>
+
+**LLM inference** running in pure R, written from scratch. [link](ggufr/ggufr.qmd)
+
+<br clear="left">
+
+<img class='thumbnail' src=images/rcade.png>
+
+A **game engine in base R**, with a full set of how-it-works articles. [link](https://gbkorr.github.io/rcade)
+
+<br clear="left"/>
+
+<img class='thumbnail' src=images/morstdio.jpg>
+
+A **morse code bash interface** for headless linux. [link](morstdio/morstdio.qmd)
+
+<br clear="left">
+
+
+
+
+
+---
+
+#### *All Articles*:
 
 *December*
 
