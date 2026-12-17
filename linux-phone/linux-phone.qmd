@@ -108,8 +108,9 @@ Settings -> `About phone` -> Tap `Build number` 7 times to enable Developer Mode
 Settings -> `System` -> `Developer options`:
 
 - `Disable Automatic System Updates`
-- `Enable USB` debugging (easier to transfer files from PC)
+- `Enable USB debugging` (easier to transfer files from PC)
 - **`Disable child process restrictions`** (important)
+- `Smallest width` -> `600` (easier to read settings
 :::
 
 :::{.callout-note title="Landscape Settings"}
@@ -125,7 +126,7 @@ Settings -> `Display` -> `Screen timeout` (I recommend 2 minutes)
 
 Settings -> `Gestures` -> `Press & hold power button` -> `Access power menu`
 
-Settings -> `System` -> `Performance` -> `RAM boost` -> `8gb`
+~~Settings -> `System` -> `Performance` -> `RAM boost` -> `8gb`~~ (keep off; slows things down)
 :::
 
 There's a lot you can do with the Android settings to improve general phone navigation, but it's not worth messing with if the goal is to stay mostly in the Xfce desktop.[^purpose]
