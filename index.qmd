@@ -4,6 +4,10 @@ subtitle: "R finds a way..."
 author: "By Gabriel Broussard Korr"
 language:
   title-block-author-single: ""
+format: 
+  html:
+    toc: false
+engine: knitr
 ---
 
 ---
@@ -14,7 +18,13 @@ See my [Github](https://github.com/gbkorr) for more projects.
 
 > Note: All writing is my own— I never use AI to help with my writing. Projects marked with * are vibe-coded; the rest were coded by hand.
 
-#### *Featured Articles*:
+## *Featured Articles*:
+
+<img class='thumbnail' src=images/syllabus.png>
+
+A **course plan** for teaching agentic coding. [link](syllabus/syllabus.qmd)
+
+<br clear="left">
 
 <img class='thumbnail' src=images/linux.jpeg>
 
@@ -43,14 +53,27 @@ A **morse code bash interface** for headless linux. [link](morstdio/morstdio.qmd
 
 
 
-
 ---
 
-#### *All Articles*:
+## *All Articles*:
+
+```{r echo=FALSE}
+wc = paste(
+	sep="",
+	'find "',
+	getwd(),
+	'" -type f -name "*.qmd" -exec cat {} + | ', 
+	r"(awk 'NR==1 && /^---\$/ { in_yaml=1; next }; in_yaml && /^---\$/ { in_yaml=0; next }; in_yaml { next }; /^```/ || /^~~~/ { in_code=!in_code; next }; !in_code { print }' | wc -w)" #ai awk line
+) |> system(intern=TRUE)
+```
+
+Total words: `{r} wc`.[^incl]
+
+[^incl]: Not including code!
 
 *December*
 
-<img class='thumbnail' src=images/coming-soon.png>
+<img class='thumbnail' src=images/syllabus.png>
 
 A **course plan** for teaching agentic coding. [link](syllabus/syllabus.qmd)
 

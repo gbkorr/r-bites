@@ -330,7 +330,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="release" class="level2">
 <h2 class="anchored" data-anchor-id="release">Release?</h2>
-<p>I don’t think I’ll be releasing the files for this, unless there’s some demand. Why? Well, it’s sort of just slop without a <strong>clear purpose</strong>. When I release something, I like it to be well-tailored to its use case (this doesn’t have a good use case), or particularly novel. Distributed inference in general isn’t novel, and while this sort of bucket-brigade inference might actually be, the specification is what contains the novelty— not the code. As I did in this project, you can implement Colony for yourself by just feeding Claude the specification. I had it use the ggml libraries for efficient inference (no reason to <a href="../ggufr/ggufr.html">build my own inference engine</a> again), but any approach to inference works as long as you can pull out the activations to send to the next node.</p>
+<p>I don’t think I’ll be releasing the files for this, unless there’s some demand. Why? Well, it’s sort of just slop<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> without a <strong>clear purpose</strong>. When I release something, I like it to be well-tailored to its use case (this doesn’t have a good use case), or particularly novel. Distributed inference in general isn’t novel, and while this sort of bucket-brigade inference might actually be, the specification is what contains the novelty— not the code. As I did in this project, you can implement Colony for yourself by just feeding Claude the specification. I had it use the ggml libraries for efficient inference (no reason to <a href="../ggufr/ggufr.html">build my own inference engine</a> again), but any approach to inference works as long as you can pull out the activations to send to the next node.</p>
 
 
 <div class="hidden" aria-hidden="true">
@@ -345,6 +345,7 @@ ul.task-list li input[type="checkbox"] {
 <ol>
 <li id="fn1"><p>Except tensor parallelism, which is a gimmick that doesn’t really do much.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>https://huggingface.co/Qwen/Qwen3.8-Flash-Next<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>It’s slop until I have a session cleaning up the code and making it nice and organized/documented for an open-source release. But I won’t do that until I have something worth releasing, which I don’t here.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -784,7 +785,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","selector":".lightbox","openEffect":"zoom","descPosition":"bottom","loop":false});
+<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","selector":".lightbox","loop":false,"closeEffect":"zoom","openEffect":"zoom"});
 window.onload = () => {
   lightboxQuarto.on('slide_before_load', (data) => {
     const { slideIndex, slideNode, slideConfig, player, trigger } = data;

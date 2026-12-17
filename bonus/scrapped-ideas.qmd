@@ -5,6 +5,14 @@ I do a lot of projects for fun, but not all of them succeed enough to put on the
 
 ---
 
+\***tessera** (Dec '26): An attempted successor to the ElsieFour hand cipher, using dice or lookup tables for faster enciphering. I had to abandon the project when I realized that Claude's cyber guardrails prevented any attempts at key recovery— a critical step in validating such a cipher! 
+
+\***snitch** (Dec '26): Claude ported my favorite videogame's movement engine into a three.js webgame startling quickly, but I haven't found a good direction to take the engine past that. I don't spend much time playing videogames anymore, sadly. 
+
+\***gram** (Nov '26): I wanted to run a tiny LLM on a Linux SBC I had with 64MB of RAM and an NPU, using a large engram table (5GB) to make up for the small model. The model was trained by distilling Qwen3-4B. Results were mixed- token generation was pleasantly fast (20tps, crazy for board this small!), but the model was extremely weak and it was unclear if the engram table helped.
+
+\***cauliflower** (Nov '26): In addition to the [web shipbuilder](shipworks/shipworks.qmd), I tried to make an engine for reverse-engineering ships based on screenshots, which would allow me to scrape the internet for ship designs and put them all in one database. The pipeline ended up capping out at around 95% accuracy, which I wasn't satisfied with.
+
 \***folkcodec** (Sep '26): Lots of attempts at getting claude to improve a HILN audio codec to use for compressing folk music. It's coming along, but the use case is somewhat unclear— maybe I'll use this for a low-storage esp32 music player or something.
 
 **tugra** (Jul '26): I'm interested in the concept of communication that's impossible to parse algorithmically; i.e., a way for humans to communicate that can't be understood by AI. I came up with a few ideas for a writing system that could accomplish this, but they all had the same flaw— it seems to always be possible to make a dedicated OCR/algorithmic vision program to parse these if you know how they work, so they wouldn't succeed long-term.

@@ -80,7 +80,9 @@ Before that, I had gotten sick of the default Claude aesthetic and suggested cha
 
 ## Release?
 
-I don't think I'll be releasing the files for this, unless there's some demand. Why? Well, it's sort of just slop without a **clear purpose**. When I release something, I like it to be well-tailored to its use case (this doesn't have a good use case), or particularly novel. Distributed inference in general isn't novel, and while this sort of bucket-brigade inference might actually be, the specification is what contains the novelty— not the code. As I did in this project, you can implement Colony for yourself by just feeding Claude the specification. I had it use the ggml libraries for efficient inference (no reason to [build my own inference engine](../ggufr/ggufr.qmd) again), but any approach to inference works as long as you can pull out the activations to send to the next node.
+I don't think I'll be releasing the files for this, unless there's some demand. Why? Well, it's sort of just slop[^slop] without a **clear purpose**. When I release something, I like it to be well-tailored to its use case (this doesn't have a good use case), or particularly novel. Distributed inference in general isn't novel, and while this sort of bucket-brigade inference might actually be, the specification is what contains the novelty— not the code. As I did in this project, you can implement Colony for yourself by just feeding Claude the specification. I had it use the ggml libraries for efficient inference (no reason to [build my own inference engine](../ggufr/ggufr.qmd) again), but any approach to inference works as long as you can pull out the activations to send to the next node.
+
+[^slop]: It's slop until I have a session cleaning up the code and making it nice and organized/documented for an open-source release. But I won't do that until I have something worth releasing, which I don't here.
 
 
 
