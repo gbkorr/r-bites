@@ -22,7 +22,7 @@ See my [Github](https://github.com/gbkorr) for more projects.
 
 <img class='thumbnail' src=images/syllabus.png>
 
-A **course plan** for teaching agentic coding. [link](syllabus/syllabus.qmd)
+A full **course plan** for teaching agentic coding. [link](syllabus/syllabus.qmd)
 
 <br clear="left">
 
