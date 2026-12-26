@@ -12,11 +12,9 @@ engine: knitr
 
 ---
 
-This is where I upload articles on small projects I've done. At first it was just for R, but I started branching out!
+This is where I upload articles about projects I've done. At first it was just for R, but I started branching out!
 
-See my [Github](https://github.com/gbkorr) for more projects.
-
-> Note: All writing is my own— I never use AI to help with my writing. Projects marked with * are vibe-coded; the rest were coded by hand.
+> Note: All writing is my own— I never use AI to help with my writing. It takes away the fun :)
 
 ## *Featured Articles*:
 
@@ -67,7 +65,7 @@ wc = paste(
 ) |> system(intern=TRUE)
 ```
 
-Total words: `{r} wc`.[^incl]
+Total words: `{r} wc`.[^incl] Articles marked with \* used AI for code.
 
 [^incl]: Not including code!
 
@@ -214,6 +212,22 @@ A lightweight set of functions to **render video in the RStudio console** at nat
 <img class='thumbnail' src=images/rcade.png>
 
 A **game engine in base R**, with a full set of how-it-works articles. [link](https://gbkorr.github.io/rcade)
+
+<br clear="left"/>
+
+---
+
+## *Older Projects*:
+
+<img class='thumbnail' src=images/banana.png>
+
+My game [Banana Brawl](https://github.com/gbkorr/Banana-Brawl/#banana-brawl) and its [sequel](https://github.com/gbkorr/Banana-Brawl-Bonanza), old Javsacript projects from way back when.
+
+<br clear="left"/>
+
+<img class='thumbnail' src=images/vilmonic.png> 
+
+An "Attenborough-Style" written [documentary](https://gbkorr.github.io/gbkorr/vilmonic/vilmonic.html) on real ecology and evolution observed in a simulator, another old project from long ago.
 
 <br clear="left"/>
 

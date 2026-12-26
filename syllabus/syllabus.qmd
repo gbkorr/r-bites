@@ -10,7 +10,9 @@ format:
     toc-expand: true
 ---
 
-Status: Draft. I still have a few things to add and have yet to do an editing pass.
+for the first project homework, link a short guide I write of "how to come up with a fun project"
+
+also make a download link for this as a PDF, so you can print it for syllabi
 
 ---
 
@@ -18,7 +20,7 @@ Using agentic coding effectively takes quite a bit of nuance and experience, and
 
 And so this course plan was born— to give myself and others a framework for teaching agentic coding *though doing*, building on how I myself learned it. I intend to use it to teach a course in the Spring. The article provides: 1.) the **purpose, goals, and logistics** (prereqs and grading) of the course, and 2.) a **detailed weekly plan** of course content and assignments.
 
-This article and plan was written entirely without the use of AI. A hybrid approach, like having an AI peer-review the course plan, would likely improve it— but as my first time designing and teaching such a course, I want to figure things out myself.
+The article and plan were written entirely without the use of AI. A hybrid approach, like having an AI peer-review the course plan, would likely improve it— but as my first time designing and teaching such a course, I want to figure things out myself.
 
 ### Contents
 [Purpose, Goals, and Learning Outcomes](#purpose) <br>

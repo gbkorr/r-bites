@@ -39,6 +39,9 @@ website:
             href: linux-phone/linux-phone.qmd
       - text: "AI"
         menu:
+          - text: "Claude on LAN *"
+            icon: diagram-3-fill
+            href: carapace/carapace.qmd
           - text: "AI Course Plan"
             icon: mortarboard
             href: syllabus/syllabus.qmd
@@ -83,11 +86,9 @@ website:
       
   page-footer:
     left:
-      - icon: linkedin
-        href: https://www.linkedin.com/in/gbkorr/
       - icon: github
         href: https://github.com/gbkorr/
-    right: "---\n&copy; Gabriel Broussard Korr — 2026<br>[mantis9877@gmail.com](mailto:mantis9877@gmail.com)"
+    right: "---\n&copy; Gabriel Broussard Korr — 2026–2027<br>[mantis9877@gmail.com](mailto:mantis9877@gmail.com)"
       
 format:
   html:
