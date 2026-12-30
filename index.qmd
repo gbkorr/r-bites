@@ -71,6 +71,12 @@ Total words: `{r} wc`.[^incl] Articles marked with \* used AI for code.
 
 *December*
 
+<img class='thumbnail' src=images/carapace.png>
+
+\* An app that **serves Claude Code to browsers** over LAN. [link](carapace/carapace.qmd)
+
+<br clear="left">
+
 <img class='thumbnail' src=images/syllabus.png>
 
 A **course plan** for teaching agentic coding. [link](syllabus/syllabus.qmd)

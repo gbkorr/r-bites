@@ -1,0 +1,109 @@
+---
+title: "Serving Claude to LAN"
+date: January 2026
+date-format: 'MMMM YYYY'
+format: 
+  html:
+    toc: true
+    toc-depth: 2
+lightbox: true
+---
+
+![](portrait.jpg){height=400 fig-align="center"}
+
+This article is about my latest project, [Carapace](https://github.com/gbkorr/carapace), which uses a Claude Code subscription to replicate the claude.ai web interface on LAN.
+
+This project was born out of a specific problem. I wanted to let people on my campus try out Claude[^fable], but Anthropic provides no good way of doing this— Claude products always require one account per person, which is quite a waste if most people are only going to try it once. I'd love if my college adopted a [campus-wide plan](https://claude.com/solutions/education), but that's not going to happen.
+
+[^fable]: With Opus or Fable, which are a much better demonstration of capabilities than what's available on the free tier.
+
+So I came up with a scheme to use a subscribed Claude Code account on a device to act like a containerized backend for a web UI (served over LAN), giving each chat an environment for running code and saving files.
+
+> By the way: like all my blog posts, this article was written **without** any AI assistance.[^horse]
+
+[^horse]: I appreciate it when people can write about projects they've done. Or just write in general, sigh. Besides, Claude wouldn't be able to explain the motivation behind this project without significant input from me anyway.
+
+The project has several key components/decisions:
+
+- It runs on an Android phone you can buy off-the-shelf for $20-$50, so it's easy to get and leave running. More on that in the next section.
+- Chat sessions (Claude Code instances) are given their own proot environment and filesystem, so Claude can run code and write and save files that the user can download.
+- These sessions are incapable of editing global Claude settings or CLAUDE.md, and can't see other sessions on the phone; users can't mess with each other or the phone through their sessions.
+
+### Terms of Service? Well... 
+
+Oh, and **ToS**? Yeah, this is against Anthropic's [account policy](https://www.anthropic.com/legal/consumer-terms), and could theoretically get your account banned. But there's a few things that I believe alleviate the concern: 
+
+- It's basically the same as letting people SSH into your computer on LAN to use Claude Code. This is completely allowed if you're the only one doing it[^me], and disallowed if you let other people do it, but there's no convenient way for Anthropic to tell the difference.
+
+[^me]: Which I actually do frequently, on my different devices; it's a normal usage pattern.
+
+- You should buy a separate account for this anyway. It's not a great idea to use your personal accounts for dubious activities like usage sharing in the first place.
+
+- At least for my purposes, my goal is to *give people exposure to Claude*, in the hopes that they get their own subscription eventually. So the way I see it, I'm doing them a favor! If you use this to give your company Claude access without a Claude Team account, that's on you (but I still doubt you'd get banned).
+
+Of course, if this project blows up and gets popular (unlikely), Anthropic will probably patch Claude Code to detect and ban Carapace users. Or maybe they'll recognize the use case and provide an official usage-sharing-demo[^ref] capability! But until then, I'm not worried.
+
+[^ref]: They do have a 7-day referral program already, but that only works for a single person.
+
+## Phone Setup
+
+Carapace runs on Android. The idea is for you to be able to buy a new, off-the-shelf phone to leave running on LAN.
+
+Phones are **surprisingly cheap computing devices** if you know the trick. The idea is to buy a carrier-locked phone— where the mobile provider subsidizes nearly 75% of the cost!— and then... just use it as as wifi-only computer[^comp], rather than a phone. You end up with similar specs to a Raspberry PI at a fraction of the cost.
+
+[^comp]: Only cellular service requires a phone plan; wifi and everything else on the phone works without one.
+
+Basically, just look for any prepaid/carrier-locked phone with 8GB of RAM[^boost], which typically retail at \$50-60. Weaker hardware works too; phones with 4GB RAM[^ex] cost \$20-30 (but since you're already getting a \$20 or \$100 Claude subscription, you might as well get an 8GB phone). Some prepaid phones work out-of-the-box, while some require a workaround described [here](https://www.reddit.com/r/StraightTalk/comments/1wmesee/guide_bypassing_straight_talktracfonewalmart/) to unlock.
+
+[^boost]: Phones with a RAM boost setting to get up to 8GB more swapmem are useful if your users have RAM-heavy workloads, but otherwise get slower when it's enabled
+[^ex]: Like the $20 one I developed the project on: [https://www.bestbuy.com/product/tracfone-blu-view-speed-ultra-64gb-prepaid-gray/JXJCJK23HP](https://www.bestbuy.com/product/tracfone-blu-view-speed-ultra-64gb-prepaid-gray/JXJCJK23HP)
+
+Then just download and install the Carapace APK from [releases](https://github.com/gbkorr/carapace/releases), and open the app. Initial setup will guide you through a few Android settings that need to be set, mainly to prevent Android from silently killing some of the app's processes. You'll have to reveal the developer options by going to Settings -> `About phone` -> tap `Build` seven times, then Settings -> `System`.
+
+## Backend
+The project runs on a custom fork of proot, running the ARM64 Claude Code binary. I already had the fork lying around for an upcoming project— its goal is to simulate how Linux runs[^info] better than upstream, so that Android can run a stable Debian environment. Otherwise, some apt packages and other behavior breaks if you use vanilla proot and needs inconvenient workarounds.
+
+[^info]: With better handling/simulation of things like `/proc`. The project this was built for will have more details.
+
+A small Linux environment with some common packages is all that Claude needs to do its work. How do I know? I asked a regular web session at claude.ai, which happily answered: it had 8GB RAM, 60GB of free storage, ran on two 2.1gHz cores (weak!), and node/python/libreoffice. That made me confident that the project would work, since these are already similar specs to a phone.
+
+RAM is apportioned to active sessions based on concurrency; only a certain number of turns are allowed to run at once, and the rest get queued. Toolcalls are also terminated gracefully if they OOM, though this is rare (and Claude will work around it). To the user, the queue just looks like Claude takes longer to respond; using a system with more RAM just lets the agents work faster (more concurrent toolcalls) if you have 4+ users at the same time.
+
+The APK carries a minimal Debian rootfs, which on the first launch runs `apt update` and downloads all the packages it needs. It also updates both its packages and Claude Code daily (or on server startup), to get security patches. I picked this sort of setup intentionally to avoid having to maintain a release, and it works quite well.
+
+While this project is specifically engineered for Android, the setup should be quite easy to port to other operating systems. I designed it for a phone because you can *just buy it*[^buy] and not have to worry about procuring a whole computer just to sit on LAN.
+
+[^buy]: For $20-$50, as mentioned in the previous section.
+
+## Frontend
+The frontend is intentionally light. All it exposes is the chat interface, and that session's `/work` filesystem. Users can upload their own files to the chat interface, and preview and download files from `/work`. Image, markdown, and HTML previews are supported, and multi-file websites can be served to a new tab.
+
+![](desktop.jpg)
+
+Users connect to Carapace using a URL they've been given (or by scanning a QR code of that URL), which includes a token to pair their browser with the server. Only paired browsers are allowed to connect, so random people on your LAN can't use the server. Browsers stay paired indefinitely until someone presses "forget all connections" in the app controls (which regenerates the URL)— useful if the link gets leaked, for example.
+
+In order to use HTTPS (so that users' traffic is encrypted), Carapace needs to self-sign its certificate, which makes browsers throw a very scary "Security Risk!!!" page the first time users connect. Users will just have to be warned in advance to expect that, since there's no actual security risk. Website previews also show that page again.
+
+## Admin Controls
+The app interface itself is also simple. It uses only one page, with everything you'd need— a setup checklist, several sets of server controls and settings, and statistics.
+
+![](admin.png)
+
+For the sake of privacy, I designed Carapace to ship without the ability for admin to read people's messages and sessions. This would be very easy to make visible, though.
+
+## Security
+The proot environment is set up in such a way that Claude Code can't edit its global settings or see other sessions' files and processes, and each session is strictly locked to its specific `/tmp` and `/work` folders, and servers it runs locally aren't shown to other sessions. Slash commands are disabled[^and], so the user can't edit settings that way.
+
+[^and]: And running bash directly with a prompt starting with `!` already doesn't work in headless Claude Code.
+
+I did some red-teaming with Opus 4.8— the newer models refuse due to cyber guardrails— and didn't turn anything up. This doesn't guarantee that the isolation is secure, but it means a user won't be able to breach containment with Claude's help unless they really know what they're doing.
+
+Even then, breaching containment would probably be limited to messing with other session's processes or at worst reading their conversations. The Android system itself is completely safe due to the limited permissions Carapace is given, and if Claude somehow bricks the Linux installation, a fresh reinstall only takes around 20 minutes.
+
+On the network side of things, the whole system is meant to run on LAN, *and* users need to pair their devices with a secret URL; I'm not expecting malicious entities to be very likely here. Exposing this sort of thing to internet would be a much bigger ToS and security risk.
+
+## OpenCarapace
+Once I had the app working, I realized it was relatively easy to adapt for [OpenCode](https://opencode.ai/), a coding harness that offers free[^free] access to open-source models without an account. You can also use it with a free [OpenRouter](https://openrouter.ai/) account, which draws from a different quota from OpenCode. OpenCarapace uses a separate APK[^apk2], available from the repo's [releases](https://github.com/gbkorr/carapace/releases) page.
+
+[^apk2]: So both it and the Claude version can be installed at once.
+[^free]: At the cost of scraping your chat data, but Claude does that too.
